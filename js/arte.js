@@ -22,3 +22,8 @@ function drawPost(){const el=$('post');if(!el)return;const cv=document.createEle
    else{line(cap(LONG[s.d])+' '+PERNO[s.k],885,46,30,920,80,'700',body);if(extra)line(extra,950,38,26,920,80,'400',body)}}
   x.fillStyle='#fff';x.font='400 24px Figtree, sans-serif';x.fillText((salon?'Check-in pelo app':'Peça pelo app')+' · material demonstrativo de protótipo',80,1050);
   el.src=cv.toDataURL('image/png')})}
+
+/* Baixar a arte como PNG. Se o navegador não deixar, vale o clique direito. */
+function baixarArte(){const img=$('post'),msg=$('dlMsg');if(!img||!img.src){if(msg)msg.textContent='A arte ainda está sendo gerada. Tente de novo em instantes.';return}
+ const a=document.createElement('a');a.href=img.src;a.download='lotai-arte-'+(S.camp.obj)+'.png';document.body.appendChild(a);a.click();a.remove();
+ if(msg)msg.textContent='Arte baixada (PNG 1080×1080).'}

@@ -49,6 +49,7 @@ const A={
  done:v=>markDone(v),
  campSlot:v=>{S.camp.obj='atrair';S.camp.slot=+v;S.camp.v=0;go('campanhas');return false},
  toMissions:()=>{$('missoes').scrollIntoView({behavior:'smooth',block:'start'});return false},
+ download:()=>{baixarArte();return false},
  adv:v=>advance(v),
  undo:()=>undoTest(),
  wipe:()=>wipeTest()

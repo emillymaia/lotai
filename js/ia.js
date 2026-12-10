@@ -16,12 +16,13 @@ function analysis(x){const where=x.top.slice(0,2).map(s=>s.texto).join(' e ');
  else if(x.precisa<=6)a+=`Com um ganho de ${brl(x.M1)} em cada 2 por 1, ${x.precisa===1?'basta 1 cliente novo':'bastam '+x.precisa+' clientes novos'} no mês para cobrir a mensalidade. Há folga para testar mais de um horário.`;
  else a+=`Com um ganho de ${brl(x.M1)} em cada 2 por 1, são precisos ${x.precisa} clientes novos no mês para cobrir a mensalidade. Concentre a divulgação em um horário e meça antes de ampliar.`;
  if(x.vazios>=8)a+=` Você marcou ${x.vazios} horários vazios, então há bastante lugar para receber gente nova.`;
+ if(x.M1>0)a+=` Use ${oferta2x1(x)} como convite para a primeira visita e ${x.brinde} no cartão, a cada ${x.N} visitas, como motivo para voltar.`;
  return a}
 
 /* Resultado · bloco "IA do Lotaí" */
 const iaBlocos=x=>[
  ['spark','Saiba onde atacar',`Comece por ${x.top[0].texto} e veja os próximos horários com mais potencial`],
- ['tag','Divulgue em minutos','Arte e legenda prontas com os benefícios que você aprovou'],
+ ['tag','Divulgue em minutos',`Arte e legenda prontas para ${oferta2x1(x)} e para ${x.brinde} no cartão`],
  ['people','Veja o que dá resultado','Clientes novos, retornos e missões atualizadas a cada 2 semanas']];
 
 /* Simular · resumo ao vivo: [rótulo em destaque, resto da linha] + linhas */
@@ -34,7 +35,9 @@ const campOffer=x=>x.objetivo==='salao'?{big:'Junte selos',sub:`${x.N} selos val
 
 /* Campanhas · legenda ou convite de salão (3 variações por objetivo e tom) */
 function caption(x){const s=x.slot,o=campOffer(x),map={dia:LONG[s.d],Dia:cap(LONG[s.d]),per:PERNO[s.k],nome:x.nome,a:x.artigo,ao:x.artigo==='a'?'à':'ao',oferta:o.txt,n:x.N};
- return CAPS[x.objetivo][x.tom][x.variacao%3].replace(/\{(\w+)\}/g,(_,k)=>map[k])}
+ const txt=CAPS[x.objetivo][x.tom][x.variacao%3].replace(/\{(\w+)\}/g,(_,k)=>map[k]);
+ /* Convite de salão: lembra o brinde do cartão (nunca o 2 por 1). */
+ return x.objetivo==='salao'?`${txt} Com ${x.N} selos, você ganha ${x.brinde}.`:txt}
 
 /* Copiloto · destaque "Insight da IA de hoje" (vale a primeira condição verdadeira) */
 function heroTexto(x){const t=x.top[0],T=cap(t.texto),l=x.ultimo,pv=x.anterior;
@@ -56,9 +59,9 @@ function insights(x){const l=x.ultimo,pv=x.anterior,tp=x.top,list=[],near=x.pert
 /* Copiloto · missões da semana. Cada item: {done,t,w,time,a:[rótulo,ação,valor]} */
 function missoes(x){const t=x.top[0],near=x.perto,pend=x.salaoPendente,list=[];
  list.push({done:x.reservados.includes(t.key),t:`Abrir ${t.texto} para reserva`,w:'É o horário com mais folga cruzando delivery e salão.',time:'1 min',a:['Disponibilizar','reserve',t.key]});
- list.push({done:x.publicou,t:'Publicar uma campanha neste ciclo',w:x.parado?'Faz tempo que você não divulga. A IA já deixa arte e legenda prontas.':'Arte e legenda saem prontas, você só revisa.',time:'5 min',a:['Criar campanha','campSlot','0']});
+ list.push({done:x.publicou,t:'Publicar uma campanha neste ciclo',w:(x.parado?'Faz tempo que você não divulga. ':'')+`A arte e a legenda para ${oferta2x1(x)} saem prontas, você só revisa.`,time:'5 min',a:['Criar campanha','campSlot','0']});
  list.push(pend?{done:false,t:pend[1],w:'Quem já está na mesa também precisa saber do Comer Fora.',time:'10 min',a:['Marcar como feito','done',pend[0]]}:{done:true,t:'Divulgação no salão completa',w:'Display, adesivo, arte e equipe prontos.'});
- if(near)list.push({done:false,t:`Chamar de volta ${near} ${near===1?'cliente':'clientes'}`,w:'Estão a 1 selo do brinde.',time:'5 min',a:['Criar convite','opp','voltar']});
+ if(near)list.push({done:false,t:`Chamar de volta ${near} ${near===1?'cliente':'clientes'}`,w:`Estão a 1 selo de ganhar ${x.brinde}.`,time:'5 min',a:['Criar convite','opp','voltar']});
  if(!x.prepDone)list.push({done:false,t:'Concluir a preparação do salão',w:`Está em ${x.progresso}% e é um dos requisitos para subir de nível.`,time:'',a:['Abrir preparação','go','preparo']});
  return list}
 const missoesIntro=(foco,parado)=>foco?'A IA reduziu a lista: depois de algumas semanas paradas, um passo de cada vez funciona melhor.':parado?'Você ficou sem divulgar. Comece pela primeira, é a mais rápida.':'Cumprir as missões faz você subir de nível.';

@@ -28,6 +28,9 @@ const iaBlocos=x=>[
 /* Simular · resumo ao vivo: [rótulo em destaque, resto da linha] + linhas */
 const resumoSimulacao=x=>({ramo:x.ramoLabel,linha1:` · prato ${brl(x.T||0)} · custo ${brl(x.C||0)}`,linhas:[`2 por 1: ${x.pratoNome||'prato médio'}`,`Brinde: ${x.brinde}`,`${x.vazios} horários vazios na semana`]});
 
+/* Simular · resposta do "Preencher a grade" */
+const gradeMsg=n=>n===1?'1 horário atualizado. Confira na grade.':n?n+' horários atualizados. Confira na grade.':'Não reconheci. Cite dias e se ficam vazios, cheios ou fechados.';
+
 /* Campanhas · oferta exibida na arte e usada na legenda */
 const campOffer=x=>x.objetivo==='salao'?{big:'Junte selos',sub:`${x.N} selos valem ${x.brinde}`,txt:x.brinde+' ao completar o cartão'}
  :x.objetivo==='atrair'?{big:'2 por 1',sub:x.pratoNome?x.pratoNome+' · 1ª visita':'na primeira visita',txt:`2 por 1${x.prato?' em '+x.prato:''} na primeira visita pelo app`}

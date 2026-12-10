@@ -149,6 +149,8 @@ test('preencher a grade por texto',()=>{
  run("S.text='fim de semana fechado no almoço'");run('applyText()');
  assert.equal(run('S.grid.A[5]'),'F');assert.equal(run('S.grid.A[6]'),'F');
  run("S.text='qualquer coisa'");assert.equal(run('applyText()'),0);
+ assert.equal(run('gradeMsg(1)'),'1 horário atualizado. Confira na grade.');
+ assert.match(run('gradeMsg(0)'),/^Não reconheci/);
 });
 
 /* ---------- Seção 5.4: níveis ---------- */

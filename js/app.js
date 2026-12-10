@@ -30,7 +30,7 @@ const A={
  ramo:v=>{if(v===S.ramo)return;S.edited?modal('Trocar o ramo substitui os valores que você editou. Continuar?','Trocar ramo',()=>setRamo(v)):setRamo(v)},
  type:v=>{S.type=v},editRw:v=>{S.editRw=v==='1'},
  cell:v=>{const k=v[0],d=+v.slice(1),o='VMCF';S.grid[k][d]=o[(o.indexOf(S.grid[k][d])+1)%4]},
- text:()=>{const n=applyText();render(['text','']);$('textMsg').textContent=n?n+' horários atualizados. Confira na grade.':'Não reconheci. Cite dias e se ficam vazios, cheios ou fechados.';return false},
+ text:()=>{const n=applyText();render(['text','']);$('textMsg').textContent=gradeMsg(n);return false},
  simulate:()=>{const e=errors();if(e.length){showErrors(e);return false}S.simulated=true;S.useSim=true;S.snap=null;$('app').innerHTML=sec(`<div class="col" style="align-items:center;padding:80px 0" role="status">${sticker('spark','var(--pu)',90)}<h2>Calculando o potencial do seu salão…</h2></div>`);window.scrollTo(0,0);setTimeout(()=>go('resultado'),1100);return false},
  occ:v=>{S.occ=S.occ.includes(v)?S.occ.filter(x=>x!==v):[...S.occ,v]},
  stamps:v=>{S.N=Math.max(2,Math.min(5,S.N+ +v))},

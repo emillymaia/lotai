@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotaí</title>
+<meta name="claude:search" content="Protótipo clicável de um simulador e copiloto para restaurantes avaliarem e ativarem um programa de salão. A pessoa simula ganhos, faz um cadastro fictício, prepara o salão, acompanha ciclos e cria campanhas. Visual vermelho e creme, com dados fictícios e IA simulada.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--r:#C92C30;--rd:#8E1D17;--cr:#F4EADF;--cl:#FAF6F0;--ink:#1F2233;--gr:#575862;--y:#F2C057;--pu:#6B4E86;--ok:#23693F;--ln:#E6DCCF}
+*{box-sizing:border-box}body{margin:0;background:var(--cl);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1.05;margin:0}h1{font-size:clamp(38px,6vw,60px);color:var(--r)}h2{font-size:30px}p{margin:0}
+.notice{background:var(--rd);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.w{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}section{padding:36px 20px}.cream{background:var(--cr)}
+.row{display:flex;flex-wrap:wrap;gap:16px}.col{display:flex;flex-direction:column;gap:12px;min-width:0}.mid{align-items:center}.between{justify-content:space-between}
+.card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:22px;min-width:0}
+.btn{background:var(--r);color:#fff;border:2px solid var(--r);border-radius:999px;padding:12px 26px;font:700 15px Figtree,sans-serif;cursor:pointer;min-height:46px}
+.btn.s{background:#fff;color:var(--r)}.btn.w2{background:#fff;color:var(--rd);border-color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{border:2px solid #CDBFAE;background:#fff;color:var(--ink);border-radius:999px;padding:10px 17px;font:700 14px Figtree,sans-serif;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}.chip:disabled{border:1.5px dashed #B9AB99;background:var(--cr);color:var(--gr);cursor:default;border-radius:14px;font-weight:500}
+.f{position:relative;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;flex:1 1 200px;min-width:0}
+select,input[type=text],input[type=number],input[type=date],textarea{border:1.5px solid #CDBFAE;border-radius:12px;padding:11px 13px;font:500 16px Figtree,sans-serif;color:var(--ink);width:100%;background:#fff}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin:0;border:1.5px solid #8B8A92;border-radius:6px;background:#E8E6E3;display:grid;place-content:center;flex:none;cursor:pointer}
+input[type=checkbox]:checked{background:#6F7078;border-color:#6F7078}input[type=checkbox]:checked::after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}input[type=checkbox]:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.col>.f{flex:none}
+.lbl{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.i{width:15px;height:15px;border-radius:50%;border:1px solid var(--gr);background:#fff;color:var(--gr);font:700 italic 10px/1 Georgia,serif;cursor:help;padding:0;flex:none;position:relative}.i::after{content:'';position:absolute;inset:-7px}.i:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.info{display:none;position:absolute;top:calc(100% + 6px);left:0;width:max-content;max-width:min(320px,100%);z-index:6;background:var(--ink);color:#fff;border-radius:10px;padding:9px 12px;font-weight:400;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none}
+.i:hover+.info,.i:focus-visible+.info{display:block}@media (hover:none){.i:focus+.info{display:block}}
+.up{position:relative;flex:1 1 150px;border:2px dashed #CDBFAE;border-radius:14px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;overflow:hidden;padding:10px;text-align:center;color:var(--r)}.up:hover{border-color:var(--r);background:var(--cl)}
+.ups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ups .up{min-height:92px;padding:6px;gap:4px;line-height:1.25}.ups .small{font-size:11px}.ups img{max-height:44px!important}
+.how{border-left:4px solid var(--r);background:var(--cl);padding:12px 15px;gap:4px}
+.iabox{border:1.5px solid #CBBBDD;background:#F6F2FA;border-radius:16px;padding:14px;gap:10px}.iabox textarea{background:#fff}.btn.ia{background:var(--pu);border-color:var(--pu);padding:8px 18px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.narrow{max-width:820px;width:100%;margin:0 auto}.art{display:flex;align-items:flex-end;gap:6px;opacity:.28;pointer-events:none;user-select:none}@media (max-width:700px){.art{display:none}}
+.ck{display:flex;gap:10px;align-items:center;min-height:38px;cursor:pointer}
+.badge{display:inline-block;color:var(--ink);background:var(--cr);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;align-self:flex-start}.badge.ia{background:var(--pu);color:#fff}.badge.y{background:var(--y)}.badge.r{background:var(--r);color:#fff}.badge.ok{background:var(--ok);color:#fff}
+.big{font:700 48px/1 'Barlow Condensed',sans-serif;color:var(--r)}.small{font-size:13px;color:var(--gr)}.ok{color:var(--ok);font-weight:700}
+.alert{background:#FFF1CC;border:1.5px solid #B9860B;border-radius:14px;padding:12px 15px}
+.st{width:76px;height:76px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(60,30,10,.12);display:flex;align-items:center;justify-content:center;flex:none;color:var(--r)}
+.bar{height:14px;border-radius:999px;background:var(--cr);overflow:hidden}.bar i{display:block;height:100%;background:var(--r)}
+header{background:#fff;border-bottom:1px solid var(--ln);padding:12px 20px}.logo{font:700 28px 'Barlow Condensed',sans-serif;color:var(--r);display:flex;gap:9px;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}nav button{background:none;border:0;border-bottom:3px solid transparent;font:500 14px Figtree,sans-serif;color:var(--ink);padding:10px 2px;cursor:pointer}nav button[aria-current]{color:var(--r);border-color:var(--r);font-weight:700}nav button:disabled{color:#8B8A92;cursor:default}
+.grid{display:grid;grid-template-columns:64px repeat(7,minmax(66px,1fr));gap:6px;min-width:580px}.cell{height:44px;border-radius:10px;border:1px solid #CDBFAE;font:700 12px Figtree,sans-serif;cursor:pointer;background:#fff;color:var(--ink)}.cell.M{background:var(--y)}.cell.C{background:var(--r);color:#fff}.cell.F{background:var(--cr);color:var(--gr)}
+select:focus-visible,label:focus-within,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.tip{position:relative;margin-top:4px;border-radius:12px;padding:10px 12px;font-weight:500;font-size:13px;line-height:1.4}.tip[hidden]{display:none}.tip::before{content:'';position:absolute;top:-7px;left:20px;border:7px solid transparent;border-top:0}
+.tip.warn{background:#FFF1CC}.tip.warn::before{border-bottom:7px solid #FFF1CC}.tip.error{background:#FBE0DF;color:#7A1512}.tip.error::before{border-bottom:7px solid #FBE0DF}
+input.error{border-color:#B3201F!important;border-width:2px!important}input.warn{border-color:#9A7008!important;border-width:2px!important}
+.gain{color:var(--ok);font-weight:700}.loss{color:#B3201F;font-weight:700}.card.g{border:2px solid var(--ok)}.card.p{border:2px solid #B3201F}
+.ln{display:flex;justify-content:space-between;gap:10px;font-size:14px}.ln b{white-space:nowrap}
+.save{background:var(--ok);color:#fff;border-radius:20px;padding:22px}
+.profile{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--ln);border-radius:18px;padding:14px;font:400 15px Figtree,sans-serif;color:var(--ink);cursor:pointer;width:100%}.profile:hover{border-color:var(--r)}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--r);color:#fff;display:flex;align-items:center;justify-content:center;font:700 28px 'Barlow Condensed',sans-serif;flex:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--gr)}.or::before,.or::after{content:'';flex:1;border-top:1px solid var(--ln)}
+.nome{color:#111}.ai{color:var(--r)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ln)}.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;font:700 22px 'Barlow Condensed',sans-serif;color:var(--gr);padding:8px 18px;cursor:pointer}.tabs button[aria-selected=true]{color:var(--r);border-color:var(--r)}
+.test{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px dashed #8B8A92;background:#ECEAE7;border-radius:14px;padding:12px 16px}.btn.t{background:#fff;color:var(--ink);border-color:#8B8A92;padding:6px 14px;min-height:38px;font-size:13px}
+.hero{display:flex;flex-wrap:wrap;gap:24px;background:linear-gradient(135deg,#2A1E45,#51397A);color:#fff;border-radius:24px;padding:28px}.hero.cta{flex-direction:column;flex-wrap:nowrap;gap:18px}.hero.cta>div{flex:none}
+.hero h2{font-size:clamp(30px,4vw,42px)}.hero-side{background:rgba(255,255,255,.1);border-radius:18px;padding:18px;gap:10px}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.tag-ia{display:inline-flex;align-items:center;gap:5px;background:#EDE6F7;color:#4A2F75;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700}
+.meter{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px}.meter i{grid-column:1/-1;height:8px;border-radius:9px;background:rgba(125,110,150,.28);overflow:hidden}.meter u{display:block;height:100%;background:#F2C057;text-decoration:none}.detail .meter u{background:var(--pu)}
+.done-tag{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.insgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.ins{display:flex;gap:12px;background:var(--cl);border-radius:14px;padding:14px}.ins-ic{width:38px;height:38px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;font:700 24px 'Barlow Condensed',sans-serif}
+.src{font-size:11px;font-weight:700;color:var(--gr);border:1px solid var(--ln);border-radius:6px;padding:1px 7px;background:#fff}.link{background:none;border:0;padding:4px 0;font:700 13px Figtree,sans-serif;color:var(--r);cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.steps span{border-top:6px solid var(--ln);font-size:11px;color:var(--gr);padding-top:4px}.steps span.on{border-color:var(--pu);color:var(--ink);font-weight:700}
+.hmgrid{display:grid;grid-template-columns:58px repeat(7,minmax(46px,1fr));gap:5px;text-align:center;font-size:13px;min-width:420px}.hm{height:52px;border-radius:10px;border:2px solid transparent;font:500 11px Figtree,sans-serif;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--ink);padding:0}.hm b{font:700 22px 'Barlow Condensed',sans-serif}.l1{background:#F1EDF7}.l2{background:#CBB9E6}.l3{background:#7451A8}.hm.l3{color:#fff}.hm.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}.hm.off{background:none;border:1px dashed var(--ln);color:var(--gr);cursor:default}.key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+@media (max-width:600px){.hmgrid{grid-template-columns:44px repeat(7,minmax(0,1fr));gap:3px;min-width:0;font-size:11px}.hm{font-size:0;height:44px;border-radius:7px}.hm b{font-size:18px}.card{padding:18px}.hero{padding:20px}}
+.detail{background:var(--cl);border-radius:16px;padding:16px;gap:10px;align-items:flex-start}.detail .meter{align-self:stretch}
+.mission{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1.5px solid var(--ln);border-radius:14px;padding:12px 14px}.mission .num{width:30px;height:30px;border-radius:50%;background:var(--pu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}.mission.ok-m{background:var(--cl);color:var(--gr)}.mission.ok-m .num{background:var(--ok)}
+.kp{flex:1 1 180px;display:flex;flex-direction:column;gap:2px;background:var(--cl);border-radius:14px;padding:14px}
+.chart{display:flex;align-items:flex-end;gap:14px;overflow-x:auto;padding-top:6px}.bar-c{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;font-size:12px}.bar-c .stack{width:38px;display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden}.bar-c small{font-size:10px;color:var(--gr)}
+.modal{position:fixed;inset:0;background:rgba(31,34,51,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="notice">Protótipo de case, não oficial · dados fictícios · IA simulada</div>
+<header><div class="w" style="gap:6px"><div class="row mid between"><div class="logo"><span id="logoIcon"></span><span style="display:flex;flex-direction:column;line-height:1"><span class="nome">Lot<span class="ai">aí</span></span><span style="font:700 12px Figtree,sans-serif;color:var(--gr);margin-top:3px">Copiloto do iFood pra Comer Fora</span></span></div><button class="btn s" data-a="askReset">Reiniciar demonstração</button></div><nav id="nav" aria-label="Etapas"></nav></div></header>
+<main id="app"><section><div class="w"><h1>Quanto o seu salão pode ganhar?</h1><p>Carregando o simulador…</p></div></section></main>
+<div id="modal"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ===== PREMISSAS (todas fictícias; mude aqui) ===== */
+const CFG={
+ limits:{T:[10,300],C:[2,150],P:[1,150],usual:[0.25,0.40],veryLow:0.15,rewardWarn:0.45},
+ fee:99, freeCycles:6, returnRate:0.3, minReturn:0.2, minCheckins:5,
+ cycle:{base:3,qr:2,team:2,campaign:2,maxCampaigns:2,accepted:1,idleDrop:1},
+ emptyIndex:{V:0.9,M:0.5,C:0.2},
+ levels:{mid:10,top:30,topCampaigns:2},
+ dayOrders:[0.55,0.5,0.6,0.75,1,0.95,0.85], dayDemand:[0.6,0.65,0.7,0.8,1,1,0.85],
+ grid:{A:['M','M','M','M','C','C','C'],T:['V','V','V','V','V','M','M'],J:['F','V','V','M','C','C','F']},
+ ramos:{
+  br:{label:'Brasileira',sug:[25,60],T:40,C:14,orders:{A:1,T:0.25,J:0.7},demand:{A:0.9,T:0.35,J:0.75},reach:1200,
+   ex:{Bebida:[7,3],Sobremesa:[14,5],Entrada:[18,6]},
+   nome:'Cantina da Praça',art:'a',quem:'um restaurante de comida brasileira',end:'Rua das Flores, 100 (exemplo)',bairro:'Bairro Jardim (exemplo)',desc:'Comida caseira em clima de praça'},
+  hb:{label:'Hamburgueria',sug:[30,70],T:45,C:17,orders:{A:0.5,T:0.3,J:1},demand:{A:0.55,T:0.4,J:0.95},reach:1500,
+   ex:{Bebida:[7,3],Sobremesa:[16,6],Entrada:[20,7]},
+   nome:'Brasa do Bairro',art:'a',quem:'uma hamburgueria',end:'Av. Central, 250 (exemplo)',bairro:'Bairro Novo (exemplo)',desc:'Hambúrguer na brasa e mesa na calçada'},
+  pz:{label:'Pizzaria',sug:[35,80],T:50,C:16,orders:{A:0.3,T:0.2,J:1},demand:{A:0.4,T:0.3,J:1},reach:1400,
+   ex:{Bebida:[7,3],Sobremesa:[25,9],Entrada:[22,8]},
+   nome:'Forno da Esquina',art:'o',quem:'uma pizzaria',end:'Rua do Forno, 45 (exemplo)',bairro:'Vila Exemplo',desc:'Pizza de forno a lenha para dividir'},
+  jp:{label:'Japonesa',sug:[50,150],T:70,C:28,orders:{A:0.55,T:0.2,J:1},demand:{A:0.6,T:0.3,J:0.9},reach:900,
+   ex:{Bebida:[8,3],Sobremesa:[18,6],Entrada:[28,10]},
+   nome:'Kiri Sushi (exemplo)',art:'o',quem:'um restaurante japonês',end:'Alameda das Cerejeiras, 12 (exemplo)',bairro:'Jardim Exemplo',desc:'Combinados frescos em salão tranquilo'},
+  cf:{label:'Café',sug:[15,50],T:28,C:9,orders:{A:0.8,T:1,J:0.3},demand:{A:0.7,T:0.95,J:0.45},reach:800,
+   ex:{Bebida:[7,2],Sobremesa:[9,3],Entrada:[12,4]},
+   nome:'Café Varanda',art:'o',quem:'um café',end:'Praça do Sol, 8 (exemplo)',bairro:'Centro (exemplo)',desc:'Café coado, bolo e mesa sem pressa'}
+ },
+ cases:{br:['Sabor da Vila','Panela Boa','Casa Jardim'],hb:['Chapa 12','Burger do Porto','Quintal Burger'],pz:['Massa Fina','Dona Redonda','Quatro Cantos'],jp:['Mar e Arroz','Sora','Nuvem Sushi'],cf:['Grão da Rua','Xícara Azul','Pão de Tarde']}
+};
+const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'], LONG=['segunda','terça','quarta','quinta','sexta','sábado','domingo'];
+const PER={A:'Almoço',T:'Tarde',J:'Jantar'}, PERNO={A:'no almoço',T:'à tarde',J:'no jantar'}, LV={V:'Vazio',M:'Médio',C:'Cheio',F:'Fechado'};
+const STEPS=[['simular','Simular'],['resultado','Resultado'],['cadastro','Cadastro'],['preparo','Preparação'],['copiloto','Copiloto'],['campanhas','Campanhas']];
+const PREP=[
+ {t:'Conferir os materiais',icon:'qr',tip:'O QR Code e as orientações chegam pela aba do Comer Fora, antes mesmo do kit físico.',items:[['print','Pegar o QR Code na aba do Comer Fora'],['test','Testar a leitura no celular']]},
+ {t:'Preparar o salão',icon:'store',tip:'Display nas mesas e no balcão, na altura dos olhos.',items:[['displays','Posicionar os displays do kit'],['sticker','Fixar o adesivo da equipe'],['photo','Fotografar o ambiente']]},
+ {t:'Treinar a equipe',icon:'people',tip:'Acompanhe os materiais que o time do iFood pra Comer Fora enviará para treinar a equipe. Ensaiem uma mesa completa antes do primeiro turno.',items:[['confirm','Confirmar o benefício no app'],['checkin','Pedir o check-in'],['apply','Aplicar a oferta ou o selo'],['remind','Lembrar o cliente de voltar']]},
+ {t:'Começar',icon:'clock',tip:'O 2 por 1 entra no caixa como promoção; a recompensa, como brinde.',items:[['date','Definir a data de início'],['cashier','Combinar com o caixa como lançar']]}
+];
+const TONES={desc:'Descontraído',eleg:'Elegante',fam:'Família'};
+const CAPS={
+ atrair:{desc:['Bora quebrar a rotina? {Dia} {per} n{a} {nome}: {oferta}. Chama alguém e vem!','Sua mesa de {dia} já está esperando. N{a} {nome}, {oferta}.','Delivery é bom, mas aqui sai quentinho da cozinha. {Dia} {per}, {oferta} n{a} {nome}.'],
+  eleg:['{Dia} {per}, {a} {nome} convida você a uma boa mesa: {oferta}.','Para conhecer sem pressa: {oferta}. {Dia}, n{a} {nome}.','Uma pausa bem servida. {Dia} {per} n{a} {nome}, {oferta}.'],
+  fam:['Junta o pessoal! {Dia} {per} n{a} {nome}: {oferta}.','Mesa cheia de conversa n{a} {nome}. {Dia}, {oferta}.','{Dia} é dia de comer junto. N{a} {nome}, {oferta}.']},
+ salao:{desc:['Já está aqui? Escaneia o QR da mesa e garante o seu selo.','Antes de pedir a conta: faz o check-in e começa o seu cartão.','Esse almoço pode valer um selo. Aponta a câmera para o display!'],
+  eleg:['Registre sua visita pelo QR da mesa e comece seu cartão fidelidade.','Sua visita de hoje já pode contar. O QR está à sua mesa.','Um selo a cada visita: faça o check-in quando quiser.'],
+  fam:['Quem veio junto? Cada um pode juntar os próprios selos pelo QR da mesa.','Enquanto o prato chega, façam o check-in no QR do display.','Voltem sempre: o selo de hoje já está esperando no QR.']},
+ voltar:{desc:['Saudade? Seu cartão d{a} {nome} está esperando: {n} selos e {oferta}.','Falta pouco! Volta {dia} {per} e junta mais um selo para {oferta}.','Quem volta ganha. N{a} {nome}, {n} selos valem {oferta}.'],
+  eleg:['É um prazer receber você de novo. N{a} {nome}, {n} visitas valem {oferta}.','Sua próxima visita {ao} {nome} conta: {oferta} ao completar o cartão.','{Dia} {per}, volte {ao} {nome} e avance no cartão até {oferta}.'],
+  fam:['A família gostou? Voltem {dia}: cada visita soma até {oferta}.','N{a} {nome} a volta é recompensada: {n} selos e {oferta}.','Marquem a próxima: {dia} {per}, mais um selo rumo a {oferta}.']}
+};
+const COLORS={Vermelho:'#C92C30',Vinho:'#8E1D17',Roxo:'#6B4E86',Verde:'#23693F'};
+
+/* ===== ESTADO ===== */
+const KEY='potencial-do-salao-v1';
+const copy=o=>JSON.parse(JSON.stringify(o));
+function fresh(){const r=CFG.ramos.br;return{profile:'novo',art:'',near:0,screen:'simular',ramo:'br',T:r.T,C:r.C,grid:copy(CFG.grid),type:'Sobremesa',slots:[],hist:[],sel:null,rw:{},d2:{},useSim:true,snap:null,N:5,edited:false,text:'',simulated:false,reg:{},tables:20,occ:['Ao ar livre'],photos:{},terms:false,registered:false,checks:{},kit:false,date:'',cycles:[],camps:[],accepted:false,skip:0,last:null,camp:{obj:'atrair',slot:0,tone:'desc',v:0,extra:'',color:'Vermelho'}}}
+const MKEY=KEY+'-membro', LAST=KEY+'-ultimo';
+function member(){const m=fresh();return Object.assign(m,{rw:{brSobremesa:{name:'Pudim'}},profile:'membro',screen:'copiloto',simulated:true,registered:true,terms:true,kit:true,near:3,art:'o',
+ reg:{nome:'Quintal da Nina',end:'Rua do Quintal, 30 (exemplo)',desc:'Almoço caseiro e jantar no quintal'},
+ checks:{print:true,test:true,photo:true,confirm:true,apply:true,date:true,cashier:true},date:'2026-10-29',
+ cycles:[{n:1,nw:5,ret:0,ch:5,res:60,fee:0,camps:1},{n:2,nw:5,ret:1,ch:6,res:85,fee:0,camps:1},{n:3,nw:3,ret:3,ch:6,res:111,fee:0,camps:0}],
+ camps:[{cycle:0,obj:'atrair'},{cycle:1,obj:'atrair'}]})}
+const load=k=>{try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.grid){const o=Object.assign(fresh(),s);o.N=Math.min(5,Math.max(2,o.N));return o}}catch(e){}return null};
+let S=fresh();
+try{const last=localStorage.getItem(LAST);S=(last==='membro'?load(MKEY):load(KEY))||fresh();if(!last)S.screen='inicio'}catch(e){S.screen='inicio'}
+const save=()=>{try{localStorage.setItem(S.profile==='membro'?MKEY:KEY,JSON.stringify(S));localStorage.setItem(LAST,S.profile)}catch(e){}};
+function enter(profile,screen){save();S=profile==='membro'?(load(MKEY)||member()):(load(KEY)||fresh());S.screen=screen||(profile==='membro'?'copiloto':S.screen==='inicio'?'simular':S.screen);render();window.scrollTo(0,0)}
+
+/* ===== LÓGICA ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>(v<0?'−':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('pt-BR');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const preset=()=>CFG.ramos[S.ramo];
+const TYPES={Bebida:['uma bebida','Ex.: suco de laranja'],Sobremesa:['uma sobremesa','Ex.: pudim'],Entrada:['uma entrada','Ex.: porção de pastel'],'Prato principal':['um prato principal','Ex.: prato do dia']};
+const blockedName=t=>/%|r\$|gr[aá]tis|descont|\d\s*por\s*\d|leve\s*\d/i.test(t);
+function reward(){const main=S.type==='Prato principal',ex=main?[S.T,S.C]:preset().ex[S.type],r=S.rw[S.ramo+S.type]||{},typed=r.name||'';
+ return{typed,name:typed.trim()&&!blockedName(typed)?typed.trim():TYPES[S.type][0],price:r.price??ex[0],cost:r.cost??ex[1]}}
+const num=v=>v===''||v===null?NaN:Number(v);
+function dish(){const d=S.d2||{},typed=d.name||'';return{typed,name:typed.trim()&&!blockedName(typed)?typed.trim():'',price:d.price??S.T,cost:d.cost??S.C}}
+function calc(){const T=num(S.T),C=num(S.C),R=num(reward().cost),d=dish(),P=num(d.price),K=num(d.cost),M1=P-2*K,Mn=T-C;const need=M1>0?Math.ceil(CFG.fee/M1):null;return{T,C,P,K,R,M1,Mn,need,card:M1+(S.N-1)*Mn-R}}
+const money=v=>'R$ '+Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2});
+const err=msg=>({level:'error',msg}), warn=msg=>({level:'warn',msg});
+let tried=false;
+function check(f){const L=CFG.limits,T=num(S.T),r=reward();
+ if(S.screen==='cadastro'&&tried&&(f==='dname'&&!dish().typed.trim()||f==='name'&&!r.typed.trim()))return{level:'error',pre:'Obrigatório. ',msg:f==='dname'?'Informe o nome do prato.':'Informe o nome do item.'};
+ if(f==='dname')return blockedName(dish().typed)?err('Escreva só o nome do prato, sem desconto, %, R$ ou “grátis”. As ofertas são as autorizadas pelo programa.'):null;
+ if(f==='dprice'||f==='dcost'){const d=dish(),pr=f==='dprice',v=num(pr?d.price:d.cost),lim=pr?L.T:L.C,P=num(d.price),faixa=`Use um valor entre ${money(lim[0])} e ${money(lim[1])}.`;
+  if(isNaN(v))return err(`Informe ${pr?'o preço':'o custo'} do prato do 2 por 1. ${faixa}`);
+  if(v<=0)return err(`Não pode ser zero nem negativo. ${faixa}`);
+  if(v<lim[0]||v>lim[1])return err(`Valor ${v<lim[0]?'baixo':'alto'} demais para a simulação. ${faixa}`);
+  if(!pr&&P>0&&v>=P)return err(`O custo não pode ser igual ou maior que o preço do prato (${money(P)}).`);
+  if(!pr&&P>0&&v/P>0.5)return warn(`O custo passa de metade do preço: no 2 por 1 este prato daria prejuízo. Escolha um com custo abaixo de ${money(P/2)}.`);
+  return null}
+ if(f==='name')return blockedName(r.typed)?err('Escreva só o nome do item, sem desconto, %, R$ ou “grátis”. As ofertas são as autorizadas pelo programa.'):null;
+ const v=num(f==='T'?S.T:f==='C'?S.C:f==='price'?r.price:r.cost);
+ const nome={T:'o preço do prato',C:'o custo do prato',price:'o preço da recompensa',cost:'o custo da recompensa'}[f];
+ const P2=S.type==='Prato principal'?[L.P[0],L.T[1]]:L.P;const range=f==='price'||f==='cost'?P2:L[f];
+ const ideal=f==='T'?`Para simular, use um valor entre ${money(L.T[0])} e ${money(L.T[1])}. Neste ramo, é comum ficar entre ${money(preset().sug[0])} e ${money(preset().sug[1])}.`
+  :f==='C'?(T>=L.T[0]&&T<=L.T[1]?`Para um prato de ${money(T)}, o custo costuma ficar entre ${money(T*L.usual[0])} e ${money(T*L.usual[1])} (25% a 40%).`:'O custo costuma ficar entre 25% e 40% do preço do prato.')
+  :f==='price'?`Use o preço do cardápio, entre ${money(range[0])} e ${money(range[1])}.`
+  :`O custo de preparo precisa ser maior que zero e menor que o preço de venda (${money(num(r.price)||0)}).`;
+ if(isNaN(v))return err(`Informe ${nome}. ${ideal}`);
+ if(v<=0)return err(`Não pode ser zero nem negativo. ${ideal}`);
+ if(f==='cost'){const P=num(r.price);if(P>0&&v>=P)return err(`O custo não pode ser igual ou maior que o preço de venda. Use um custo menor que ${money(P)} ou revise o preço.`);if(P>0&&v/P>L.rewardWarn)return warn(`O custo é ${Math.round(v/P*100)}% do preço: pouca margem para uma recompensa. Dá para simular, e o copiloto vai sugerir alternativas.`);return null}
+ if(v<range[0]||v>range[1])return err(`Valor ${v<range[0]?'baixo':'alto'} demais para a simulação. ${ideal}`);
+ if(f==='C'&&T>0){if(v>=T)return err(`O custo do prato não pode ser igual ou maior que o preço do prato: cada venda daria prejuízo, mesmo sem promoção. ${ideal}`);
+   if(v/T>L.usual[1])return warn(`Custo acima do usual. ${ideal}`);
+  if(v/T<L.veryLow)return warn(`Custo muito baixo. Confira se inclui todos os ingredientes. ${ideal}`)}
+ if(f==='price'&&T>0&&v>T)return warn('A recompensa custa mais que o prato principal. Confira se é isso mesmo.');
+ return null}
+function errors(){const e=[],n={T:'Preço do prato',C:'Custo do prato',price:'Preço da recompensa',cost:'Custo da recompensa',name:'Nome do brinde',dname:'Nome do prato do 2 por 1',dprice:'Preço do prato do 2 por 1',dcost:'Custo do prato do 2 por 1'};for(const f in n){const c=check(f);if(c&&c.level==='error')e.push(`<b>${n[f]}:</b> ${c.msg.split('. ')[0].replace(/\.$/,'')}.`)}if(!openSlots().length)e.push('Marque pelo menos um horário em que o salão abre.');return e}
+function paintChecks(){for(const f of ['T','C','dname','dprice','dcost','name','price','cost']){const el=document.querySelector(`input[data-b="${f}"]`),tip=$('tip-'+f);if(!el||!tip)continue;const c=check(f);el.className=c?c.level:'';el.setAttribute('aria-invalid',!!c&&c.level==='error');tip.hidden=!c;tip.className='tip '+(c?c.level:'');tip.textContent=c?(c.pre??(c.level==='error'?(f==='name'||f==='dname'?'Nome inválido. ':'Valor inválido. '):'Atenção. '))+c.msg:''}}
+function paintDish(){const el=$('d2res');if(!el)return;const bad=['dprice','dcost'].some(f=>(check(f)||{}).level==='error');el.hidden=bad;if(bad)return;const m=calc();el.className=m.M1>0?'gain':'loss';el.textContent=`Em cada 2 por 1: o cliente paga ${money(m.P)}, você gasta ${money(2*m.K)} em ingredientes e ${m.M1>0?'ganha '+money(m.M1):m.M1<0?'perde '+money(-m.M1):'não ganha nem perde'}.`}
+function rewardAlert(){const r=reward(),ratio=num(r.cost)/num(r.price);return ratio>CFG.limits.rewardWarn?{r,ratio}:null}
+function openSlots(){const p=preset(),out=[];let peak=0;for(const k in PER)for(let d=0;d<7;d++)peak=Math.max(peak,p.orders[k]*CFG.dayOrders[d]);
+ for(const k in PER)for(let d=0;d<7;d++){const l=S.grid[k][d];if(l==='F')continue;const free=1-p.orders[k]*CFG.dayOrders[d]/peak,dem=p.demand[k]*CFG.dayDemand[d];out.push({d,k,l,score:free*CFG.emptyIndex[l]*dem,label:cap(LONG[d])+', '+PER[k].toLowerCase()})}return out}
+const topSlots=()=>openSlots().sort((a,b)=>b.score-a.score).slice(0,3);
+const emptyCount=()=>openSlots().filter(s=>s.l==='V').length;
+const popular=()=>openSlots().filter(s=>s.l==='C');
+const isDone=id=>!!S.checks[id];
+const required=()=>PREP.flatMap(s=>s.items.map(i=>i[0])).filter(id=>id!=='displays'||S.kit);
+const progress=()=>{const all=PREP.flatMap(s=>s.items.map(i=>i[0]));return Math.round(all.filter(isDone).length/all.length*100)};
+const prepDone=()=>required().every(isDone);
+const campsNow=()=>S.camps.filter(c=>c.cycle===S.cycles.length).length;
+const totals=()=>S.cycles.reduce((a,c)=>({nw:a.nw+c.nw,ch:a.ch+c.ch,res:a.res+c.res}),{nw:0,ch:0,res:0});
+function runCycle(){const c=CFG.cycle,m=calc(),n=S.cycles.length+1;
+ const nw=c.base+(isDone('displays')?c.qr:0)+(PREP[2].items.every(i=>isDone(i[0]))?c.team:0)+c.campaign*Math.min(campsNow(),c.maxCampaigns)+(S.accepted?c.accepted:0);
+ const idle=!campsNow()&&!S.accepted,nwF=idle?Math.max(1,nw-c.idleDrop*(idleStreak()+1)):nw;
+ const ret=Math.floor(CFG.returnRate*totals().nw), fee=n<=CFG.freeCycles?0:CFG.fee/2;
+ const res=nwF*m.M1+ret*(m.Mn-m.R/S.N)-fee;
+ S.last=actions()[0];
+ S.cycles.push({n,nw:nwF,ret,ch:nwF+ret,res,fee,camps:campsNow()});S.accepted=false;S.skip=0}
+function actions(){const m=calc(),t=topSlots(),list=[],c=S.cycles,l=c[c.length-1];
+ if(m.M1<=0)list.push({id:'prato',t:'Revise o prato da oferta',why:`Cada 2 por 1 usado dá ${brl(m.M1)}: o custo (${brl(m.K)}) passa da metade do preço do prato (${brl(m.P)}).`,go:'simular',btn:'Ajustar dados'});
+ const pend=PREP.flatMap(s=>s.items).find(i=>required().includes(i[0])&&!isDone(i[0]));
+ if(pend)list.push({id:'pend',t:'Conclua: '+pend[1],why:`A preparação está em ${progress()}%.`,go:'preparo',btn:'Ir para a preparação'});
+ if(!campsNow()&&t[0])list.push({id:'camp',t:`Divulgue ${LONG[t[0].d]} ${PERNO[t[0].k]}`,why:`É o seu horário com maior nota (${t[0].score.toFixed(2).replace('.',',')}) e não há campanha neste ciclo.`,go:'campanhas',btn:'Criar campanha',obj:'atrair',slot:0});
+ if(l&&l.ch<CFG.minCheckins&&S.last)list.push(Object.assign({},S.last,{why:`Foram só ${l.ch} check-ins no último ciclo: poucos dados para mudar de plano. `+S.last.why.replace(/^Foram só.*?plano\. /,'')}));
+ if(c.length>1&&l.ret<CFG.minReturn*c[c.length-2].nw)list.push({id:'crm',t:'Convide quem já veio a voltar',why:`Só ${l.ret} clientes voltaram, de ${c[c.length-2].nw} novos no ciclo anterior.`,go:'campanhas',btn:'Criar mensagem de retorno',obj:'voltar',slot:0});
+ const s=t[1]||t[0];
+ if(s)list.push({id:'second',t:`Promova ${LONG[s.d]} ${PERNO[s.k]}`,why:`É o seu segundo melhor horário (nota ${s.score.toFixed(2).replace('.',',')}).`+(l?` No último ciclo: ${l.ch} check-ins.`:''),go:'campanhas',btn:'Criar campanha',obj:'atrair',slot:t[1]?1:0});
+ list.push({id:'crm2',t:'Lembre os clientes do cartão fidelidade',why:`Cada cartão completo deixa ${brl(m.card)} de saldo estimado.`,go:'campanhas',btn:'Criar mensagem de retorno',obj:'voltar',slot:0});
+ return list}
+const action=()=>{const a=actions();return a[S.skip%a.length]};
+function level(){const t=totals().ch,p=S.camps.length,pd=prepDone();
+ if(pd&&t>=CFG.levels.top&&p>=CFG.levels.topCampaigns)return{n:'Destaque',next:'Nível máximo alcançado',pct:100};
+ if(pd&&t>=CFG.levels.mid)return{n:'Em movimento',next:`${Math.min(t,CFG.levels.top)} de ${CFG.levels.top} check-ins e ${Math.min(p,2)} de 2 campanhas para Destaque do salão`,pct:Math.min(100,Math.round((Math.min(t/CFG.levels.top,1)+Math.min(p/2,1))*50))};
+ return{n:'Iniciante',next:`Para Em movimento: ${pd?'preparação completa':'concluir a preparação'} e ${Math.min(t,10)} de ${CFG.levels.mid} check-ins`,pct:Math.round(((pd?1:0)+Math.min(t/CFG.levels.mid,1))*50)}}
+function analysis(){const m=calc(),t=topSlots(),p=preset();const where=t.slice(0,2).map(s=>LONG[s.d]+' '+PERNO[s.k]).join(' e ');
+ let a=`Para ${p.quem}, o melhor espaço para crescer é ${where}: cozinha mais livre, mesas disponíveis e procura na região. `;
+ if(m.M1<=0)a+=`Hoje a oferta não se paga: cada 2 por 1 usado dá ${brl(m.M1)}. Reveja o custo ou o preço antes de divulgar.`;
+ else if(m.need<=6)a+=`Com um ganho de ${brl(m.M1)} em cada 2 por 1, ${m.need===1?'basta 1 cliente novo':'bastam '+m.need+' clientes novos'} no mês para cobrir a mensalidade. Há folga para testar mais de um horário.`;
+ else a+=`Com um ganho de ${brl(m.M1)} em cada 2 por 1, são precisos ${m.need} clientes novos no mês para cobrir a mensalidade. Concentre a divulgação em um horário e meça antes de ampliar.`;
+ if(emptyCount()>=8)a+=` Você marcou ${emptyCount()} horários vazios, então há bastante lugar para receber gente nova.`;
+ return a}
+const regDefault=k=>{const p=preset();if(k==='cat')return p.label;if(k==='hora'){const closed=DAYS.map((d,i)=>Object.keys(PER).every(x=>S.grid[x][i]==='F')?LONG[i]:null).filter(Boolean);const lunch=S.grid.A.some(v=>v!=='F'),din=S.grid.J.some(v=>v!=='F');return `${lunch?'11h':'15h'} às ${din?'23h':'18h'}`+(closed.length?`, fecha ${closed.join(' e ')}`:', todos os dias')}return p[k]};
+const reg=k=>S.reg[k]!==undefined?S.reg[k]:regDefault(k);
+function applyText(){const t=S.text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let changed=0;
+ for(const part of t.split(/[.;,\n]| mas | e (?=o |a |no |na )/)){
+  const l=/fechad|fecha|nao abr/.test(part)?'F':/vazi|parad|fraco|pouc/.test(part)?'V':/chei|lotad|movimentad|bomb/.test(part)?'C':/medi|razoavel|normal/.test(part)?'M':null;if(!l)continue;
+  let days=['segunda','terca','quarta','quinta','sexta','sabado','domingo'].map((d,i)=>new RegExp(d).test(part)?i:-1).filter(i=>i>=0);
+  if(/fim de semana|fds/.test(part))days=[5,6];if(/durante a semana|dias de semana/.test(part))days=[0,1,2,3,4];
+  const per=[/almoc/,/tarde/,/jantar|noite/].map((r,i)=>r.test(part)?'ATJ'[i]:null).filter(Boolean);
+  if(!days.length&&!per.length)continue;
+  for(const k of per.length?per:['A','T','J'])for(const d of days.length?days:[0,1,2,3,4,5,6]){S.grid[k][d]=l;changed++}}
+ return changed}
+
+/* ===== VISUAL ===== */
+const PATHS={store:'<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/>',gift:'<path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7C7 7 7 2 12 7c5-5 5 0 0 0"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-8 12-8 12 0"/><path d="M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/>',plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>',tag:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const icon=(n,s=28)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg>`;
+const sticker=(n,c='var(--r)',s=76)=>`<div class="st" style="width:${s}px;height:${s}px;color:${c}">${icon(n,s/2)}</div>`;
+const btn=(t,a,v='',cls='',extra='')=>`<button type="button" class="btn ${cls}" data-a="${a}" data-v="${v}" ${extra}>${t}</button>`;
+const chip=(t,a,v,on)=>`<button type="button" class="chip" aria-pressed="${on}" data-a="${a}" data-v="${v}">${t}</button>`;
+const infoBtn=(label,id,text)=>`<button type="button" class="i" data-info="${id}" aria-label="O que é: ${label}" aria-describedby="${id}">i</button><span class="info" id="${id}" role="tooltip">${text}</span>`;
+const field=(label,bind,value,type='text',extra='',info='')=>{const checked=['T','C','dname','dprice','dcost','name','price','cost'].includes(bind),id='f-'+bind.replace('.','-');
+ return `<div class="f"><span class="lbl"><label for="${id}">${label}</label>${info?infoBtn(label,'info-'+bind,info):''}</span><input id="${id}" type="${type}" data-b="${bind}" value="${esc(value)}" ${type==='number'?'min="0" step="0.5" inputmode="decimal"':''} ${checked?`aria-describedby="tip-${bind}"`:''} ${extra}>${checked?`<span class="tip" id="tip-${bind}" role="status" hidden></span>`:''}</div>`};
+const rewardForm=(req=false)=>{const r=reward();return `<div class="row" style="gap:8px">${Object.keys(TYPES).map(t=>chip(t,'type',t,S.type===t)).join('')}</div>
+ ${field(req?'Nome do item *':'Nome do item (opcional)','name',r.typed,'text',`maxlength="30" placeholder="${TYPES[S.type][1]}" ${req?'required':''}`,req?'É o nome que o cliente vê no cartão fidelidade.':'É o nome que o cliente vê no cartão fidelidade. Se deixar em branco, aparece só o tipo do item.')}
+ <div class="row" style="align-items:flex-start">${field('Preço de venda (R$)','price',r.price,'number','','Quanto esse item custa no seu cardápio. Já vem com um valor de exemplo.')}${field('Custo de preparo (R$)','cost',r.cost,'number','','Quanto você gasta de ingredientes para fazer o item. É esse valor que sai do seu bolso quando o cliente ganha o brinde.')}</div>`};
+const sec=(h,cls='')=>`<section class="${cls}"><div class="w">${h}</div></section>`;
+const bar=(pct,label,color)=>`<div class="bar" role="progressbar" aria-label="${label}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%${color?';background:'+color:''}"></i></div>`;
+const numbered=(n,t,h)=>`<div class="card col"><div class="row mid" style="flex-wrap:nowrap;gap:11px"><span class="badge r" style="font-size:15px;align-self:center">${n}</span><h2>${t}</h2></div>${h}</div>`;
+
+const V={};
+const upBox=(k,t,ic)=>`<label class="up">${S.photos[k]?`<img src="${S.photos[k]}" alt="${t}" style="max-width:100%;max-height:90px;border-radius:8px">`:icon(ic,32)}<span class="small">${S.photos[k]?'Trocar '+t:'Inserir '+t+' (opcional)'}</span><input type="file" accept="image/png,image/jpeg" data-photo="${k}" style="position:absolute;opacity:0;width:1px"></label>`;
+const EXTRA=40;
+const artPhoto=()=>{const c=S.camp;if(c.obj==='salao'||c.photo==='none')return '';if(c.photo&&S.photos[c.photo])return c.photo;const first=c.obj==='atrair'?['prato','salao']:['salao','prato'];return first.find(k=>S.photos[k])||''};
+const salonBlock=()=>`<p class="small">Toque em um horário para alternar entre vazio, médio, cheio e fechado.</p><div style="overflow-x:auto;padding-bottom:4px"><div class="grid"><span></span>${DAYS.map(d=>`<b style="text-align:center;font-size:13px">${d}</b>`).join('')}${Object.keys(PER).map(k=>`<b style="font-size:13px;align-self:center">${PER[k]}</b>`+S.grid[k].map((v,d)=>`<button type="button" class="cell ${v}" data-a="cell" data-v="${k}${d}" aria-label="${LONG[d]} ${PER[k]}: ${LV[v]}">${LV[v]}</button>`).join('')).join('')}</div></div>
+<div class="col iabox"><div class="row mid between" style="gap:8px"><label for="desc" style="font-weight:700;font-size:14px">Prefere descrever? A IA preenche a grade (opcional)</label><span class="badge ia" style="align-self:center">IA simulada</span></div><textarea id="desc" data-b="text" rows="2" placeholder="Ex.: terça e quarta no jantar ficam vazios, sábado lota">${esc(S.text)}</textarea><div class="row mid" style="justify-content:flex-end;gap:10px"><span id="textMsg" class="small" aria-live="polite" style="flex:1 1 200px"></span>${btn(icon('spark',16)+' Preencher a grade','text','','ia')}</div></div>`;
+const GAINS=[['store','var(--r)','Mais movimento no salão','Seu restaurante aparece para quem procura onde comer, sem investir em mídia'],['gift','var(--pu)','Cliente que volta','O cartão fidelidade transforma a visita avulsa em hábito'],['people','#A44F77','Sua carteira de clientes','Saiba quem vem, com que frequência, e fale com cada um pelo CRM'],['spark','var(--r)','Reputação','Avaliações depois da visita fortalecem sua nota no app']];
+V.inicio=()=>sec(`<div class="card col" style="width:100%;max-width:460px;margin:0 auto;padding:34px 28px;gap:18px;align-items:stretch;text-align:center">
+ <div style="align-self:center">${sticker('store','var(--r)',72)}</div><h1 class="nome" style="font-size:56px">Lot<span class="ai">aí</span></h1><p style="font-size:17px;font-weight:700">O copiloto de IA para encher o seu salão</p><p>Escolha o seu restaurante para entrar</p>
+ <button type="button" class="profile" data-a="member" data-v=""><span class="avatar">Q</span><span style="flex:1;text-align:left"><b style="font-size:17px">Quintal da Nina</b><br><span class="small">Brasileira · no Comer Fora há 6 semanas</span></span><span aria-hidden="true" style="font-size:26px;color:var(--r)">›</span></button>
+ <div class="or">ou</div><b>Ainda não está no Comer Fora?</b>${btn('Simular os ganhos do meu salão','newsim','','s')}</div>
+ <div class="row" style="justify-content:center;gap:22px">${GAINS.map(g=>`<div class="col" style="flex:1 1 200px;max-width:240px;align-items:center;text-align:center;gap:8px">${sticker(g[0],g[1],56)}<b>${g[2]}</b><p class="small">${g[3]}</p></div>`).join('')}</div>`,'cream');
+V.simular=()=>{const ci='Escolha o mais próximo do seu. Ele preenche valores de exemplo, que você pode editar.';
+return sec(`<div class="narrow row mid between" style="flex-wrap:nowrap"><div class="col" style="flex:1"><h1 style="font-size:clamp(38px,5vw,52px)">Quanto o seu salão pode ganhar?</h1><p style="font-size:18px">Responda 3 blocos e veja se o Comer Fora se paga no seu negócio.</p><p class="small" style="display:flex;align-items:center;gap:6px">${icon('clock',16)} Leva menos de 1 minuto.</p></div><div class="art" aria-hidden="true"><span style="color:var(--r)">${icon('store',104)}</span><span style="color:var(--pu)">${icon('gift',44)}</span><span style="color:#A44F77">${icon('people',50)}</span></div></div>`,'cream')+
+sec(`<div class="narrow col" style="gap:20px">
+${numbered(1,'Seu negócio',`<div class="f" style="gap:8px"><span class="lbl">Tipo de cozinha ${infoBtn('Tipo de cozinha','info-ramo',ci)}</span><div class="row" style="gap:8px">${Object.entries(CFG.ramos).map(([k,p])=>chip(p.label,'ramo',k,S.ramo===k)).join('')}</div></div><div class="row" style="align-items:flex-start">${field('Preço médio do prato (R$)','T',S.T,'number','','Quanto o cliente paga, em média, por um prato principal. Usamos para estimar as visitas seguintes, sem promoção. O valor preenchido é um exemplo.')}${field('Custo médio do prato (R$)','C',S.C,'number','','Quanto você gasta de ingredientes para fazer esse prato. Não inclua aluguel nem salários. O valor preenchido é um exemplo.')}</div>`)}
+${numbered(2,'O que o seu cliente ganha',`<p>Todo restaurante do Comer Fora oferece duas vantagens, que funcionam sempre juntas:</p>
+<div class="col how"><b>1ª visita: 2 por 1</b><p class="small">O cliente novo leva 2 pratos e paga 1. É o motivo para ele <b>conhecer</b> a sua casa.</p></div>
+<h3 style="font-size:22px">Qual prato entra no 2 por 1?</h3>
+<div class="alert" style="font-size:14px"><b>Dica:</b> escolha um prato que se pague. Prefira custo de ingredientes bem abaixo da metade do preço, preparo rápido e insumos que você já usa.</div>
+${field('Nome do prato (opcional)','dname',dish().typed,'text','maxlength="30" placeholder="Ex.: parmegiana de frango"','É o prato que o cliente vai ver na oferta.')}
+<div class="row" style="align-items:flex-start">${field('Preço do prato no 2 por 1 (R$)','dprice',dish().price,'number','','Preço desse prato no cardápio. Começa igual ao preço médio do bloco 1.')}${field('Custo de preparo dele (R$)','dcost',dish().cost,'number','','Gasto com ingredientes de uma unidade. No 2 por 1 você prepara duas e recebe por uma.')}</div>
+<p id="d2res" role="status"></p>
+<div class="col how" style="margin-top:8px"><b>Depois: cartão fidelidade</b><p class="small">Cada visita vale um selo no app, e a primeira já conta. Com ${S.N} selos, ele ganha um brinde. É o motivo para ele <b>voltar</b>.</p></div>
+<h3 style="font-size:22px">Qual brinde você quer dar no cartão?</h3>${rewardForm()}`)}
+${numbered(3,'Como é o movimento do salão?',salonBlock())}
+<div class="card col" style="border:2px solid var(--r)"><h2>Sua simulação</h2><div id="live" class="row" style="gap:6px 22px"></div><div id="errs" aria-live="assertive"></div>${btn('Simular','simulate')}</div></div>`)};
+const LIVE={simular:()=>`<p><b>${preset().label}</b> · prato ${brl(num(S.T)||0)} · custo ${brl(num(S.C)||0)}</p><p>2 por 1: ${esc(dish().name||'prato médio')}</p><p>Brinde: ${esc(reward().name.toLowerCase())}</p><p>${emptyCount()} horários vazios na semana</p>`};
+
+V.resultado=()=>{const m=calc(),r=reward(),t=topSlots(),loss=m.M1<=0,i=S.ramo;
+ const head=loss?`<h1 style="color:#fff">Atenção: hoje o 2 por 1 daria prejuízo</h1><p style="font-size:18px">Cada 2 por 1 usado dá ${brl(m.M1)}. Ele só se paga se o custo do prato for menor que metade do preço (${money(m.P/2)}).</p>`
+ :`<h1 style="color:#fff">${m.need===1?'Basta 1 cliente novo':(m.need<=20?'Bastam ':'São precisos ')+m.need+' clientes novos'} por mês para a mensalidade valer a pena</h1><p style="font-size:18px">E os 3 primeiros meses são grátis.</p>`;
+ const ln=(a,b,c='')=>`<div class="ln ${c}"><span>${a}</span><b>${b}</b></div>`;
+ const card=(title,v,lines)=>`<div class="card col ${v>0?'g':'p'}" style="flex:1 1 280px;gap:6px"><b>${title}</b><span class="big ${v>0?'gain':'loss'}">${v>0?'+':''}${brl(v)}</span><span class="${v>0?'gain':'loss'}">${v>0?'ganho depois dos ingredientes':'prejuízo depois dos ingredientes'}</span><div style="border-top:1px solid var(--ln);padding-top:8px">${lines}</div></div>`;
+ const numbers=`<div class="col save" style="flex:1 1 280px;gap:6px"><b>3 primeiros meses</b><span style="font-size:22px"><s>${money(CFG.fee)} por mês</s></span><span class="big" style="color:#fff">R$ 0</span><b style="font-size:18px">Você economiza ${money(CFG.fee*3)}</b><p style="font-size:13px">Depois, ${money(CFG.fee)} por mês, sem comissão no salão.</p></div>`+
+  card('1ª visita com 2 por 1'+(dish().name?': '+esc(dish().name):''),m.M1,ln('Cliente paga 1 prato','+'+money(m.P))+ln('Ingredientes de 2 pratos','−'+money(2*m.K)))+
+  card(`Cliente que completa o cartão`,m.card,ln('1ª visita (2 por 1)',brl(m.M1))+ln(`Mais ${S.N-1} visitas normais`,'+'+money((S.N-1)*m.Mn))+ln(`Recompensa: ${esc(r.name.toLowerCase())}`,'−'+money(m.R)));
+ const give=[[`2 por 1 na 1ª visita${dish().name?': '+esc(dish().name):''}`,`Um prato a mais (${money(m.K)} em ingredientes), só uma vez por cliente novo`],[`Brinde no cartão: ${esc(r.name.toLowerCase())}`,`${money(m.R)} em ingredientes, só quando o cliente completa ${S.N} selos`]];
+ const ben=[['tag','3 meses grátis',`Depois, ${money(CFG.fee)} por mês, sem comissão no salão`],['store','Mais movimento','Apareça para quem procura onde comer, sem investir em mídia'],['gift','Cliente que volta','O cartão fidelidade dá um motivo para a próxima visita'],['people','Carteira de clientes','Saiba quem vem e fale com cada um pelo CRM'],['spark','Reputação','Avaliações depois da visita fortalecem sua nota'],['qr','Kit de salão','Display com QR Code, sem integrar com o caixa (chega em 5 a 7 dias)']];
+ const cs=[['+22 clientes',`no primeiro mês, com foco em ${t[0].label.toLowerCase()}`],['1 em cada 3','clientes voltou para completar o cartão'],['4 horários','antes vazios passaram a ter movimento']];
+ return `<section style="background:var(--r);color:#fff"><div class="w"><span class="badge">${preset().label} · sua simulação</span>${head}</div></section>`+
+ sec(`<div class="col" style="gap:4px"><h2>Quanto fica para você</h2><p>Valores já sem os ingredientes. <b>Equipe, aluguel e outros custos não entram na conta.</b> São estimativas com os seus números, não garantia de resultado.</p></div><div class="row">${numbers}</div><div class="card row mid" style="flex-wrap:nowrap">${sticker('spark','var(--pu)',58)}<div class="col"><span class="badge ia">Análise da IA (simulada)</span><p style="font-size:16px">${analysis()}</p></div></div>`)+
+ sec(`<h2>${loss?'O que você oferece e o que ganha':'Você oferece pouco e ganha muito'}</h2><div class="row" style="align-items:stretch">
+ <div class="card col" style="flex:1 1 280px;gap:14px"><h3 style="font-size:24px;color:var(--gr)">Você oferece ao cliente</h3>${give.map(g=>`<div><b>${g[0]}</b><p class="small">${g[1]}</p></div>`).join('')}</div>
+ <div class="card col g" style="flex:2 1 460px;gap:14px"><h3 style="font-size:24px;color:var(--ok)">Seu restaurante ganha</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">${ben.map((b,x)=>`<div style="display:flex;gap:10px"><span style="color:var(--ok);flex:none">${icon(b[0],26)}</span><div><b style="font-size:${x?15:18}px">${b[1]}</b><p class="small">${b[2]}</p></div></div>`).join('')}</div></div></div>`,'cream')+
+ sec(`<h2>Quem já está se dando bem</h2><div class="row">${cs.map((c,x)=>`<div class="card col" style="flex:1 1 260px;gap:6px"><span class="badge y">Exemplo fictício</span><b>${CFG.cases[i][x]}</b><span class="big" style="font-size:38px">${c[0]}</span><p class="small">${c[1]}</p></div>`).join('')}</div>
+ <div class="hero cta"><div class="col" style="gap:8px"><span class="badge" style="background:#fff;color:var(--pu);align-self:flex-start">IA do Lotaí</span><h2 style="color:#fff">${loss?'Ajuste o 2 por 1 e aproveite seus primeiros 30 dias':'Seus primeiros 30 dias podem mudar o seu salão'}</h2><p style="font-size:17px;max-width:760px">Você não precisa adivinhar o que fazer. A IA do Lotaí cruza o movimento do seu delivery, os horários vazios do salão e os check-ins para indicar o próximo passo.</p></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">${[['spark','Saiba onde atacar',`Comece por ${LONG[t[0].d]} ${PERNO[t[0].k]} e veja os próximos horários com mais potencial`],['tag','Divulgue em minutos','Arte e legenda prontas com os benefícios que você aprovou'],['people','Veja o que dá resultado','Clientes novos, retornos e missões atualizadas a cada 2 semanas']].map(p=>`<div class="hero-side col">${icon(p[0],28)}<b style="font-size:17px">${p[1]}</b><p style="font-size:14px">${p[2]}</p></div>`).join('')}</div>
+ <div class="row mid between" style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="col" style="gap:2px"><b style="font-size:20px">${loss?'Revise os valores antes de entrar':'Garanta seus 3 primeiros meses grátis'}</b><span style="font-size:14px">${loss?'Com o prato certo, o 2 por 1 deixa de dar prejuízo.':'Use esse período para testar o Lotaí no seu salão sem pagar mensalidade.'}</span></div><div class="row" style="gap:10px">${loss?btn('Ajustar dados','go','simular','w2')+btn('Cadastrar mesmo assim','go','cadastro','ghost'):btn('Quero me cadastrar!','go','cadastro','w2')+btn('Ajustar dados','go','simular','ghost')}</div></div></div>`)};
+
+V.cadastro=()=>{
+ const d=dish(),r=reward();
+ const nameDish=field('Nome do prato do 2 por 1 *','dname',d.typed,'text','maxlength="30" placeholder="Ex.: parmegiana de frango" required','É o prato que o cliente vai ver na oferta.'),nameGift=field('Nome do brinde do cartão *','name',r.typed,'text',`maxlength="30" placeholder="${TYPES[S.type][1]}" required`,'É o nome que o cliente vê no cartão fidelidade.');
+ const sim=`<div class="col" style="border-top:1px solid var(--ln);padding-top:16px;gap:12px"><label class="ck" style="font-weight:700"><input type="checkbox" data-b="useSim" ${S.useSim?'checked':''}>Usar dados da simulação</label>
+ ${S.useSim?`<p class="small">Horários, prato do 2 por 1, brinde e selos vêm da sua simulação. Desmarque para conferir e editar.</p><p style="font-size:14px;background:var(--cl);border-radius:12px;padding:10px 14px">2 por 1: prato de ${money(num(d.price))} (custo ${money(num(d.cost))}) · Brinde: ${TYPES[S.type][0]} (custo ${money(num(r.cost))}) · ${S.N} selos · ${emptyCount()} horários vazios</p><div class="row" style="align-items:flex-start">${nameDish}${nameGift}</div>`:'<p class="small">Edite abaixo. Se marcar de novo, os valores da simulação voltam.</p>'}</div>`;
+ return sec(`<div class="narrow col" style="gap:20px"><div class="col"><h1>Falta pouco para entrar</h1><p style="font-size:17px">Confira os dados do restaurante. Campos com * são obrigatórios.</p></div>
+ <div class="card col" style="gap:15px"><div class="row mid"><h2>Dados do restaurante</h2><span class="badge" style="align-self:center">Vindos do cadastro do delivery</span></div><div class="row">${field('Nome fantasia','reg.nome',reg('nome'))}<div class="f"><span class="lbl"><label for="f-cat">Categoria</label></span><select id="f-cat" data-cat>${Object.entries(CFG.ramos).map(([k,p])=>`<option value="${k}" ${S.ramo===k?'selected':''}>${p.label}</option>`).join('')}</select></div></div><div class="row">${field('Endereço','reg.end',reg('end'))}${field('Bairro','reg.bairro',reg('bairro'))}</div><div class="row">${field('Horário','reg.hora',reg('hora'))}${field('Descrição','reg.desc',reg('desc'))}</div>
+ <h2 style="font-size:24px">Complete o seu salão</h2><div class="row">${field('Número de mesas','tables',S.tables,'number')}<div class="col" style="gap:6px"><b style="font-size:13px">Ocasiões</b><div class="row" style="gap:8px">${['Ao ar livre','Pra brindar','Romântico'].map(o=>chip(o,'occ',o,S.occ.includes(o))).join('')}</div></div></div><div class="row">${upBox('logo','logo','store')}${upBox('salao','foto do salão','people')}${upBox('prato','foto do prato do 2 por 1','gift')}</div><p class="small">As imagens ficam só no seu navegador (PNG ou JPG, até 2 MB). Não use fotos de pessoas.</p><p id="photoMsg" class="small" aria-live="polite"></p>${sim}</div>
+ ${S.useSim?'':`<div class="card col"><h2>Como é o movimento do salão?</h2>${salonBlock()}</div>
+ <div class="card col" style="gap:15px"><h2>O que o seu cliente ganha</h2><div class="alert" style="font-size:14px"><b>Começa com os dados da sua simulação.</b> Edite o que for diferente.</div>
+ <h3 style="font-size:22px">Prato do 2 por 1</h3>${field('Nome do prato *','dname',d.typed,'text','maxlength="30" placeholder="Ex.: parmegiana de frango" required','É o prato que o cliente vai ver na oferta.')}<div class="row" style="align-items:flex-start">${field('Preço do prato no 2 por 1 (R$)','dprice',d.price,'number','','Preço desse prato no cardápio.')}${field('Custo de preparo dele (R$)','dcost',d.cost,'number','','Gasto com ingredientes de uma unidade.')}</div><p id="d2res" role="status"></p>
+ <h3 style="font-size:22px;border-top:1px solid var(--ln);padding-top:16px">Brinde do cartão fidelidade</h3>${rewardForm(true)}
+ <div class="col" style="gap:6px"><b style="font-size:13px">Selos para completar o cartão (de 2 a 5)</b><div class="row mid">${btn('−','stamps',-1,'s',`aria-label="Menos selos" ${S.N<=2?'disabled':''}`)}<b style="font-size:22px">${S.N}</b>${btn('+','stamps',1,'s',`aria-label="Mais selos" ${S.N>=5?'disabled':''}`)}</div></div></div>`}
+ <div class="card col"><p class="small">O 2 por 1 e o cartão fidelidade ficam sempre ligados juntos.</p><label class="ck"><input type="checkbox" data-b="terms" ${S.terms?'checked':''}>Li e aceito as condições simuladas</label><div id="errs" aria-live="assertive"></div>${btn('Ativar e preparar o salão','register','','',S.terms?'':'disabled')}</div>
+ <aside style="border:1.5px dashed #B9AB99;border-radius:16px;padding:16px 18px;background:var(--cr)"><b>Sobre esta etapa</b><p style="font-size:14px">Este cadastro é fictício. Ele existe só para o Lotaí Copiloto ter as informações do restaurante nesta demonstração. Em produção, esta etapa seria pulada: o iFood pra Comer Fora provavelmente já tem o próprio fluxo de cadastro, e o Lotaí usaria os dados de lá.</p></aside></div>`)};
+
+V.preparo=()=>{const pct=progress(),done=prepDone();
+ return sec(`<div class="col"><h1>Quase lá!</h1><p style="font-size:17px">Esta tela é só para você se organizar: marque o que já fez e acompanhe o preparo do salão para o Comer Fora.</p></div>
+ <aside style="border-left:4px solid var(--pu);background:#F6F2FA;border-radius:12px;padding:14px 18px"><b>Os materiais vêm do iFood pra Comer Fora</b><p style="font-size:14px">QR Code, kit e dicas de treinamento são enviados pela aba própria do Comer Fora. Acompanhe por lá os materiais que o time te enviará para treinar a equipe. Aqui no Lotaí você só controla o que já está pronto.</p></aside>
+ <div class="card col"><div class="row mid between"><h2>Seu progresso</h2><span class="big">${pct}%</span></div>${bar(pct,'Progresso da preparação')}<p>${done?'<b class="ok">Salão pronto! Você concluiu tudo o que é obrigatório.</b>':pct?'Boa! Continue marcando o que já fez.':'Comece pelo que já está disponível na aba do Comer Fora: não precisa esperar o kit.'}</p></div>
+ <div class="card row mid between"><div><b>Kit de materiais</b><p class="small">Chega em 5 a 7 dias. Enquanto isso, os displays ficam pendentes e não travam o avanço.</p></div><div class="row" style="gap:8px">${chip('A caminho','kit','0',!S.kit)}${chip('Recebido','kit','1',S.kit)}</div></div>
+ <div class="row">${PREP.map((s,i)=>{const ids=s.items.map(x=>x[0]),n=ids.filter(isDone).length,all=ids.filter(x=>x!=='displays'||S.kit).every(isDone);return `<div class="card col" style="flex:1 1 420px;${n&&!all?'border:2px solid var(--r)':''}"><div class="row mid" style="flex-wrap:nowrap"><span style="color:var(${all?'--ok':'--r'});flex:none">${icon(s.icon,34)}</span><div class="col" style="gap:5px"><h2 style="font-size:27px">${i+1}. ${s.t}</h2><span class="badge ${all?'ok':n?'r':''}">${all?'Concluída':n?'Em andamento':'A fazer'}</span></div></div>
+ <div>${s.items.map(([id,t])=>{const off=id==='displays'&&!S.kit;return `<label class="ck"><input type="checkbox" data-check="${id}" ${isDone(id)?'checked':''} ${off?'disabled':''}>${t}${off?' <span class="badge">pendente: aguardando kit</span>':''}</label>`}).join('')}</div>
+ ${i===3?`<label class="f">Data de início<input type="date" data-b="date" value="${esc(S.date)}"></label>`:''}<div style="background:var(--cr);border-radius:14px;padding:12px 14px"><b>Dica:</b> ${s.tip}</div></div>`}).join('')}</div>
+ <div class="card row mid between"><p style="flex:1 1 320px;font-size:14px">${done?'<b class="ok">Tudo certo para começar.</b>':'<b>Pode pular e voltar depois.</b> Mas sem o salão preparado, os resultados podem não crescer.'}</p><div class="row mid" style="gap:10px">${btn('Marcar tudo (atalho da demo)','all','','s')}${done?btn('Ir para o copiloto','go','copiloto'):btn('Pular por agora','skipPrep')}</div></div>`)};
+
+const tabs=on=>`<div class="tabs" role="tablist" aria-label="Copiloto">${[['copiloto','Painel'],['campanhas','Campanhas']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${on===k}" data-a="go" data-v="${k}">${t}</button>`).join('')}</div>`;
+const SALON=[['art','Arte de mesa com QR posicionada'],['displays','Displays do kit nas mesas e no balcão'],['sticker','Adesivo da equipe fixado'],['checkin','Equipe convida a fazer check-in']];
+const campOffer=()=>S.camp.obj==='salao'?{big:'Junte selos',sub:`${S.N} selos valem ${reward().name.toLowerCase()}`,txt:reward().name.toLowerCase()+' ao completar o cartão'}:S.camp.obj==='atrair'?{big:'2 por 1',sub:dish().name?dish().name+' · 1ª visita':'na primeira visita',txt:`2 por 1${dish().name?' em '+dish().name.toLowerCase():''} na primeira visita pelo app`}:{big:cap(reward().name),sub:`ao completar ${S.N} selos`,txt:reward().name.toLowerCase()+' ao completar o cartão'};
+const campSlot=()=>topSlots()[S.camp.slot]||topSlots()[0];
+function caption(){const s=campSlot(),o=campOffer(),map={dia:LONG[s.d],Dia:cap(LONG[s.d]),per:PERNO[s.k],nome:reg('nome'),a:S.art||preset().art,ao:(S.art||preset().art)==='a'?'à':'ao',oferta:o.txt,n:S.N};return CAPS[S.camp.obj][S.camp.tone][S.camp.v%3].replace(/\{(\w+)\}/g,(_,k)=>map[k])}
+const blocked=blockedName;
+const link=()=>{const s=campSlot();return 'exemplo.test/c/'+reg('nome').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+DAYS[s.d].toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')};
+function wrap(x,text,px,y,w,lh){let line='';for(const word of text.split(' ')){if(x.measureText(line+word).width>w&&line){x.fillText(line.trim(),px,y);y+=lh;line=''}line+=word+' '}x.fillText(line.trim(),px,y);return y}
+function fit(x,text,size,min,w,weight='700',fam='"Barlow Condensed", sans-serif'){let z=size;for(;z>min;z-=4){x.font=`${weight} ${z}px ${fam}`;if(x.measureText(text).width<=w)break}x.font=`${weight} ${z}px ${fam}`;return z}
+const loadImg=src=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+function drawPost(){const el=$('post');if(!el)return;const cv=document.createElement('canvas');cv.width=cv.height=1080;const x=cv.getContext('2d'),o=campOffer(),s=campSlot(),color=COLORS[S.camp.color],extra=blocked(S.camp.extra)?'':S.camp.extra.trim().slice(0,EXTRA),salon=S.camp.obj==='salao',ph=artPhoto(),body='Figtree, sans-serif';
+ const turn=S.draw=(S.draw||0)+1;
+ Promise.all([loadImg(S.photos.logo),loadImg(ph&&S.photos[ph])]).then(([logo,photo])=>{if(turn!==S.draw)return;
+  x.fillStyle=color;x.fillRect(0,0,1080,1080);
+  if(photo){const h=560,k=Math.max(1080/photo.width,h/photo.height),w=photo.width*k,hh=photo.height*k;x.save();x.beginPath();x.rect(0,0,1080,h);x.clip();x.drawImage(photo,(1080-w)/2,(h-hh)/2,w,hh);const g=x.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(0,0,0,.65)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,280);x.restore()}
+  else{x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.arc(960,120,330,0,7);x.fill()}
+  x.fillStyle='#fff';x.beginPath();x.arc(150,140,75,0,7);x.fill();
+  if(logo){x.save();x.beginPath();x.arc(150,140,70,0,7);x.clip();x.drawImage(logo,80,70,140,140);x.restore()}else{x.fillStyle=color;x.textAlign='center';x.font='700 76px "Barlow Condensed", sans-serif';x.fillText(reg('nome').slice(0,1),150,167);x.textAlign='left'}
+  x.fillStyle='#fff';fit(x,reg('nome'),46,28,760,'700',body);x.fillText(reg('nome'),260,155);
+  const line=(t,y,size,min,w,px=80,weight,fam)=>{fit(x,t,size,min,w,weight,fam);wrap(x,t,px,y,w,size)};
+  if(photo){x.fillStyle='#fff';line(o.big,735,S.camp.obj==='atrair'?190:120,64,920);x.fillStyle='#FFE3A3';line(o.sub,825,66,40,920);x.fillStyle='#fff';line(cap(LONG[s.d])+' '+PERNO[s.k],915,44,30,920,80,'700',body);if(extra)line(extra,975,38,26,920,80,'400',body)}
+  else{x.fillStyle='#fff';line(o.big,salon?390:S.camp.obj==='atrair'?520:450,salon?130:S.camp.obj==='atrair'?260:150,70,920);x.fillStyle='#FFE3A3';line(o.sub,salon?500:S.camp.obj==='atrair'?665:595,84,40,920);x.fillStyle='#fff';
+   if(salon){x.fillRect(80,640,320,320);const q=document.createElement('div');if(window.QRCode){new QRCode(q,{text:'Demonstracao LotAi - check-in ficticio',width:280,height:280});const c=q.querySelector('canvas');if(c)x.drawImage(c,100,660,280,280)}else{x.fillStyle='#1F2233';x.font='700 40px Figtree, sans-serif';x.fillText('QR de exemplo',105,815);x.fillStyle='#fff'}x.font='700 46px Figtree, sans-serif';wrap(x,'Aponte a câmera, faça o check-in e ganhe o selo de hoje',440,720,560,58);if(extra)line(extra,945,34,22,560,440,'400',body)}
+   else{line(cap(LONG[s.d])+' '+PERNO[s.k],885,46,30,920,80,'700',body);if(extra)line(extra,950,38,26,920,80,'400',body)}}
+  x.fillStyle='#fff';x.font='400 24px Figtree, sans-serif';x.fillText((salon?'Check-in pelo app':'Peça pelo app')+' · material demonstrativo de protótipo',80,1050);
+  el.src=cv.toDataURL('image/png')})}
+const campText=()=>S.camp.obj==='salao'?`<span class="badge ia">Convite na mesa · IA simulada</span><p style="font-size:16px">${esc(caption())}</p><p class="small">Para a equipe falar ou para imprimir junto da arte. Este material não anuncia o 2 por 1: quem escaneia o QR já está no salão e entra direto na fidelidade.</p>`:`<span class="badge ia">Legenda da IA (simulada)</span><p style="font-size:16px">${esc(caption())}</p><p class="small">Link rastreável (fictício): ${link()}. Não use o QR do salão em redes sociais.</p>`;
+V.campanhas=()=>{const c=S.camp,t=topSlots(),bad=blocked(c.extra);
+ return sec(`${tabs('campanhas')}<h1>Campanhas</h1><div class="row" style="align-items:flex-start">
+ <div class="card col" style="flex:1 1 290px"><h2>Monte sua campanha</h2><b>Objetivo</b><div class="row" style="gap:8px">${chip('Atrair','obj','atrair',c.obj==='atrair')}${chip('Fazer voltar','obj','voltar',c.obj==='voltar')}${chip('Divulgar no salão','obj','salao',c.obj==='salao')}</div>${c.obj==='salao'?'':`<b>Horário sugerido</b><div class="row" style="gap:8px">${t.map((s,i)=>chip(s.label,'slot',i,c.slot===i)).join('')}</div>`}<b>Tom</b><div class="row" style="gap:8px">${Object.entries(TONES).map(([k,v])=>chip(v,'tone',k,c.tone===k)).join('')}</div><b>Cor</b><div class="row" style="gap:8px">${Object.keys(COLORS).map(k=>chip(k,'color',k,c.color===k)).join('')}</div>${c.obj==='salao'?'':`<b>Foto na arte</b>${S.photos.prato||S.photos.salao?`<div class="row" style="gap:8px">${S.photos.prato?chip('Prato do 2 por 1','photo','prato',artPhoto()==='prato'):''}${S.photos.salao?chip('Salão','photo','salao',artPhoto()==='salao'):''}${chip('Sem foto','photo','none',!artPhoto())}</div>`:'<p class="small">Insira uma foto para ela aparecer na arte.</p>'}`}<div class="ups">${c.obj==='salao'?'':upBox('prato','foto do prato','gift')+upBox('salao','foto do salão','people')}${upBox('logo','logo','store')}</div><p class="small">PNG ou JPG até 2 MB. Não use fotos de pessoas.</p><p id="photoMsg" class="small" aria-live="polite"></p><label class="f">Frase extra na arte (opcional)<input type="text" maxlength="${EXTRA}" data-b="extra" value="${esc(c.extra.slice(0,EXTRA))}"><span class="small" style="font-weight:400" id="count">${c.extra.slice(0,EXTRA).length} de ${EXTRA} caracteres</span></label><div id="block" class="alert" role="alert" ${bad?'':'hidden'}>Não é possível digitar descontos ou condições (%, R$, grátis, desconto, “x por y”). Usamos só as ofertas autorizadas e cadastradas.</div></div>
+ <div class="col" style="flex:1 1 340px;align-items:center"><img id="post" alt="Prévia da arte da campanha" style="width:100%;max-width:440px;aspect-ratio:1/1;border-radius:18px"><p class="small">Para baixar: clique com o botão direito na arte (no celular, segure) e salve a imagem.</p></div>
+ <div class="col" style="flex:1 1 280px;gap:14px"><div class="card col"><div id="capt" class="col">${campText()}</div><div class="row" style="gap:8px">${btn('Gerar outra','again','','s')}${btn(c.obj==='salao'?'Copiar convite':'Copiar legenda','copy','','s')}</div><span id="copyMsg" class="small" aria-live="polite"></span></div>${btn(c.obj==='salao'?'Marcar como colocada nas mesas':'Marcar como publicada','publish','','',bad?'disabled':'')}<p class="small">${campsNow()} publicada(s) neste ciclo. Nada é postado automaticamente.</p><span id="pubMsg" class="ok" aria-live="polite"></span></div></div>`)};
+
+/* ===== RENDER E EVENTOS ===== */
+const MEMBER=[['copiloto','Copiloto'],['campanhas','Campanhas'],['preparo','Preparação do salão']];
+const allowed=s=>s==='inicio'||S.profile==='membro'&&MEMBER.some(m=>m[0]===s)||S.profile==='novo'&&(s==='simular'||(s==='resultado'||s==='cadastro')&&S.simulated||(s==='preparo'||s==='copiloto'||s==='campanhas')&&S.registered);
+function render(focus){if(!allowed(S.screen))S.screen='inicio';
+ if(S.profile==='novo'&&!['simular','inicio','cadastro'].includes(S.screen)&&errors().length)S.screen='simular';
+ $('nav').innerHTML=S.screen==='inicio'?'':[['inicio','Início'],...(S.profile==='membro'?MEMBER:STEPS)].filter(x=>x[0]!=='campanhas').map(([k,t],i)=>`<button type="button" data-a="go" data-v="${k}" ${S.screen===k||k==='copiloto'&&S.screen==='campanhas'?'aria-current="step"':''} ${allowed(k)?'':'disabled'}>${i&&S.profile==='novo'?i+'. ':''}${t}</button>`).join('');
+ $('app').innerHTML=V[S.screen]();live();const ch=document.querySelector('.chart');if(ch)ch.scrollLeft=ch.scrollWidth;
+ if(S.screen==='campanhas')drawPost();
+ if(focus){const e=document.querySelector(`[data-a="${focus[0]}"][data-v="${focus[1]}"]`);if(e)e.focus({preventScroll:true})}
+ save()}
+const live=()=>{paintChecks();paintDish();if($('live')&&LIVE[S.screen])$('live').innerHTML=LIVE[S.screen]()};
+function go(s){tried=false;S.screen=s;render();window.scrollTo(0,0)}
+function modal(text,yes,fn){$('modal').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="Confirmação"><div class="card col" style="max-width:420px"><p style="font-size:17px">${text}</p><div class="row"><button class="btn" id="mYes">${yes}</button><button class="btn s" id="mNo">Cancelar</button></div></div></div>`;
+ $('mYes').onclick=()=>{$('modal').innerHTML='';fn()};$('mNo').onclick=()=>$('modal').innerHTML='';$('mNo').focus()}
+function setCat(k){const r=reward(),art=S.art||preset().art;['nome','end','bairro','hora','desc'].forEach(x=>S.reg[x]=reg(x));delete S.reg.cat;S.art=art;S.ramo=k;S.rw[k+S.type]={name:r.typed,price:r.price,cost:r.cost};render();document.getElementById('f-cat').focus({preventScroll:true})}
+function toggleSim(on){const r=reward(),d=dish();S.useSim=on;
+ if(!on)S.snap=copy({d2:S.d2,grid:S.grid,type:S.type,N:S.N,reward:{name:r.typed,price:r.price,cost:r.cost}});
+ else if(S.snap){const p=S.snap,same=p.type===S.type;S.d2={...p.d2,name:d.typed||p.d2.name};S.grid=p.grid;S.type=p.type;S.N=p.N;S.rw[S.ramo+S.type]={...p.reward,name:same&&r.typed?r.typed:p.reward.name};S.snap=null}
+ const y=scrollY;render();scrollTo(0,y);document.querySelector('[data-b=useSim]').focus({preventScroll:true})}
+function setRamo(k){const p=CFG.ramos[k];S.ramo=k;S.T=p.T;S.C=p.C;S.rw={};S.d2={};S.edited=false;S.camp.slot=0;render(['ramo',k])}
+const A={
+ go:v=>go(v),
+ askReset:()=>modal('Apagar tudo o que foi preenchido e começar de novo?','Reiniciar',()=>{try{[KEY,MKEY,LAST].forEach(k=>localStorage.removeItem(k))}catch(e){}S=fresh();go('inicio')}),
+ ramo:v=>{if(v===S.ramo)return;S.edited?modal('Trocar o ramo substitui os valores que você editou. Continuar?','Trocar ramo',()=>setRamo(v)):setRamo(v)},
+ type:v=>{S.type=v},editRw:v=>{S.editRw=v==='1'},
+ cell:v=>{const k=v[0],d=+v.slice(1),o='VMCF';S.grid[k][d]=o[(o.indexOf(S.grid[k][d])+1)%4]},
+ text:()=>{const n=applyText();render(['text','']);$('textMsg').textContent=n?n+' horários atualizados. Confira na grade.':'Não reconheci. Cite dias e se ficam vazios, cheios ou fechados.';return false},
+ simulate:()=>{const e=errors();if(e.length){$('errs').innerHTML=`<div class="alert">${e.join('<br>')}</div>`;const bad=document.querySelector('input[aria-invalid=true]');if(bad)bad.focus();return false}S.simulated=true;S.useSim=true;S.snap=null;$('app').innerHTML=sec(`<div class="col" style="align-items:center;padding:80px 0" role="status">${sticker('spark','var(--pu)',90)}<h2>Calculando o potencial do seu salão…</h2></div>`);setTimeout(()=>go('resultado'),1100);return false},
+ occ:v=>{S.occ=S.occ.includes(v)?S.occ.filter(x=>x!==v):[...S.occ,v]},
+ stamps:v=>{S.N=Math.max(2,Math.min(5,S.N+ +v))},
+ register:()=>{tried=true;const e=errors();if(e.length){paintChecks();$('errs').innerHTML=`<div class="alert">${e.join('<br>')}</div>`;const bad=document.querySelector('input[aria-invalid=true]');if(bad)bad.focus();return false}S.registered=true;go('preparo');return false},
+ skipPrep:()=>{modal('Sem preparar o salão, menos clientes podem fazer check-in e os resultados podem não crescer. Você pode voltar a esta tela quando quiser.','Pular mesmo assim',()=>go('copiloto'));return false},
+ kit:v=>{S.kit=v==='1';if(!S.kit)delete S.checks.displays},
+ all:()=>{S.kit=true;PREP.forEach(s=>s.items.forEach(i=>S.checks[i[0]]=true));if(!S.date)S.date=new Date().toISOString().slice(0,10)},
+ accept:()=>{const a=action();S.accepted=true;if(a.obj){S.camp.obj=a.obj;S.camp.slot=a.slot}go(a.go);return false},
+ member:()=>{enter('membro');return false},
+ newsim:()=>{enter('novo','simular');return false},
+ peek:()=>{enter('membro','copiloto');return false},
+ opp:v=>{S.camp.obj=v;S.camp.slot=0;S.camp.v=0;go('campanhas');return false},
+ 
+ skip:()=>{S.skip++},cycle:()=>runCycle(),
+ obj:v=>{S.camp.obj=v;S.camp.v=0},slot:v=>{S.camp.slot=+v},tone:v=>{S.camp.tone=v;S.camp.v=0},color:v=>{S.camp.color=v},photo:v=>{S.camp.photo=v},again:()=>{S.camp.v++},
+ copy:()=>{const t=S.camp.obj==='salao'?caption():caption()+'\n'+link();const no=()=>$('copyMsg').textContent='Não foi possível copiar. Selecione o texto acima.';try{navigator.clipboard.writeText(t).then(()=>$('copyMsg').textContent='Legenda copiada.',no)}catch(e){no()}return false},
+ publish:()=>{S.camps.push({cycle:S.cycles.length,obj:S.camp.obj});if(S.camp.obj==='salao')S.checks.art=true;render();$('pubMsg').textContent='Registrada! Ela conta no próximo ciclo do copiloto.';return false}
+};
+/* ===== COPILOTO, VERSÃO B ===== */
+const idleStreak=()=>{let n=0;for(let i=S.cycles.length-1;i>=0&&!S.cycles[i].camps;i--)n++;return n};
+const slotKey=s=>s.k+s.d;
+function slotData(k,d){const p=preset();let peak=0;for(const x in PER)for(let i=0;i<7;i++)peak=Math.max(peak,p.orders[x]*CFG.dayOrders[i]);
+ return{delivery:Math.round(p.orders[k]*CFG.dayOrders[d]/peak*100),demand:Math.round(p.demand[k]*CFG.dayDemand[d]*100),salon:LV[S.grid[k][d]]}}
+const demandWord=v=>v>=60?'alta':v>=35?'média':'baixa';
+const when=s=>cap(LONG[s.d])+' '+PERNO[s.k];
+const nearClients=()=>S.near||Math.floor(totals().nw*0.2);
+const aiTag=(t='IA')=>`<span class="tag-ia">${icon('spark',13)} ${t}</span>`;
+const src=t=>`<span class="src">${t}</span>`;
+const meter=(label,value,pct)=>`<div class="meter"><span>${label}</span><b>${value}</b><i><u style="width:${pct}%"></u></i></div>`;
+const slotMeters=s=>{const x=slotData(s.k,s.d);return meter('Pedidos no delivery',x.delivery+'% do pico',x.delivery)+meter('Salão',x.salon.toLowerCase(),{V:8,M:50,C:95,F:0}[S.grid[s.k][s.d]])+meter('Procura na região',demandWord(x.demand),x.demand)};
+const reserveBtn=(s,cls='')=>(S.slots||[]).includes(slotKey(s))?'<span class="done-tag">✓ Enviado para reserva (ilustrativo)</span>':btn('Disponibilizar para reserva','reserve',slotKey(s),cls);
+
+function hero(){const c=S.cycles,l=c[c.length-1],pv=c[c.length-2],t=topSlots()[0],m=calc(),x=slotData(t.k,t.d),idle=idleStreak(),drop=l&&pv&&l.nw<pv.nw,up=l&&pv&&l.nw>pv.nw;
+ let title,why;
+ if(m.M1<=0){title='Antes de divulgar, troque o prato do 2 por 1';why=`Hoje cada uso dá ${brl(m.M1)}. Trazer mais gente agora aumentaria o prejuízo.`}
+ else if(idle&&c.length){title=`${drop?`Clientes novos caíram de ${pv.nw} para ${l.nw}.`:'O movimento parou de crescer.'} ${when(t)} é a chance de recuperar`;why=`Foram ${idle*2} semanas sem campanha. Comece por um passo só: abrir esse horário para reserva leva um minuto.`}
+ else if(up){title=`Deu certo: de ${pv.nw} para ${l.nw} clientes novos. Agora ataque ${when(t).toLowerCase()}`;why='Você divulgou no último ciclo. Mantenha o ritmo e leve a próxima campanha para o horário mais livre.'}
+ else{title=`${when(t)} é sua melhor chance de lotar`;why=`O delivery fica em ${x.delivery}% do pico, então a cozinha tem folga, e há procura ${demandWord(x.demand)} por perto.`}
+ return `<div class="hero"><div class="col" style="flex:999 1 440px;gap:14px"><div class="row mid" style="gap:8px">${aiTag('Insight da IA de hoje')}<span class="small" style="color:#D8CFEA">${c.length?'Semana '+c.length*2:'Primeira semana'} no Comer Fora</span></div><h2>${esc(title)}</h2><p>${why}</p><div class="row mid" style="gap:10px">${m.M1<=0?btn('Ajustar o prato','go',S.profile==='novo'?'simular':'copiloto','w2'):reserveBtn(t,'w2')+btn('Criar campanha para esse horário','campSlot','0','ghost')}</div></div>
+ <div class="col hero-side" style="flex:1 1 250px"><b>${when(t)}</b>${slotMeters(t)}<span class="small" style="color:#D8CFEA">Cruzamento do seu delivery com o salão (dados fictícios)</span></div></div>`}
+
+function insights(){const c=S.cycles,l=c[c.length-1],pv=c[c.length-2],tp=topSlots(),m=calc(),list=[],near=nearClients(),ra=rewardAlert(),r=reward();
+ if(l&&pv){const d=l.nw-pv.nw;list.push([d<0?'down':d>0?'up':'flat',d<0?`${-d} clientes novos a menos que no ciclo anterior`:d>0?`${d} clientes novos a mais que no ciclo anterior`:'Clientes novos estáveis',d<0?'Nesta demo, ciclos sem campanha perdem fôlego.':d>0?'Campanha e salão preparado estão puxando o resultado.':'Teste outro horário ou outro tom de campanha.','Check-ins'])}
+ if(near)list.push(['people',`${near} ${near===1?'cliente está':'clientes estão'} a 1 selo do brinde`,`Um convite agora tende a trazer de volta quem quer ${r.name.toLowerCase()}.`,'Cartão fidelidade',['Chamar de volta','opp','voltar']]);
+ if(tp[1])list.push(['clock',`${when(tp[1])} também tem espaço`,`Delivery em ${slotData(tp[1].k,tp[1].d).delivery}% do pico. É o seu segundo melhor horário.`,'Delivery + salão',['Ver no mapa','sel',slotKey(tp[1])]]);
+ if(!isDone('displays'))list.push(['qr','Suas mesas ainda não têm o display',`Nesta demo, posicionar vale até +${CFG.cycle.qr} clientes novos por ciclo.`,'Preparação do salão',['Marcar como feito','done','displays']]);
+ if(ra)list.push(['gift','O brinde do cartão está caro',`O custo é ${Math.round(ra.ratio*100)}% do preço de venda.`,'Seus custos']);
+ else if(m.need)list.push(['tag',`${m.need} ${m.need===1?'cliente novo cobre':'clientes novos cobrem'} a mensalidade`,c.length<CFG.freeCycles?`E você ainda tem ${CFG.freeCycles-c.length} ciclos de 2 semanas sem pagar.`:'A mensalidade já está sendo cobrada.','Seus custos']);
+ return list.slice(0,4)}
+const INS={down:['↓','#B3201F'],up:['↑','var(--ok)'],flat:['=','var(--gr)']};
+const insightCard=([ic,t,d,from,act])=>`<div class="ins"><span class="ins-ic" style="color:${INS[ic]?INS[ic][1]:'var(--pu)'}">${INS[ic]?INS[ic][0]:icon(ic,22)}</span><div class="col" style="gap:3px;flex:1"><b>${esc(t)}</b><p class="small">${esc(d)}</p><div class="row mid" style="gap:8px">${src(from)}${act?`<button type="button" class="link" data-a="${act[1]}" data-v="${act[2]}">${act[0]} ›</button>`:''}</div></div></div>`;
+
+function levelCard(){const t=totals().ch,p=S.camps.length,lv=level(),pg=progress(),top=lv.n==='Destaque';
+ const next=lv.n==='Iniciante'?'Em movimento':'Destaque';
+ const req=lv.n==='Iniciante'?[['Concluir a preparação do salão',prepDone()?100:Math.min(pg,99),prepDone()?'feito':pg+'%'],['Receber 10 check-ins',Math.min(100,t*10),Math.min(t,10)+' de 10']]:[['Receber 30 check-ins',Math.min(100,t/30*100),Math.min(t,30)+' de 30'],['Publicar 2 campanhas',Math.min(100,p*50),Math.min(p,2)+' de 2']];
+ return `<div class="card col" style="flex:1 1 280px"><span class="small">Seu nível</span><h2 style="color:var(--pu)">${lv.n}</h2><div class="steps">${['Iniciante','Em movimento','Destaque'].map((n,i)=>`<span class="${i<=['Iniciante','Em movimento','Destaque'].indexOf(lv.n)?'on':''}">${n}</span>`).join('')}</div>
+ ${top?'<p>Você chegou ao nível mais alto. Agora é manter o ritmo.</p>':`<b style="font-size:14px">Para virar “${next}”, falta:</b>${req.map(([n,v,s])=>`<div class="col" style="gap:4px"><div class="ln"><span>${v>=100?'✓ ':''}${n}</span><b>${s}</b></div>${bar(v,n,v>=100?'var(--ok)':'var(--pu)')}</div>`).join('')}`}
+ ${btn(top?'Ver missões da semana':'Ver como subir de nível','toMissions')}<p class="small">Destaque no app e selo no perfil são propostas de recompensa, ainda não existem.</p></div>`}
+
+function weekMap(){const open=openSlots(),max=Math.max(...open.map(s=>s.score),0.01),tp=topSlots(),keys=tp.map(slotKey),selKey=S.sel&&open.some(s=>slotKey(s)===S.sel)?S.sel:keys[0],sel=open.find(s=>slotKey(s)===selKey),rank=keys.indexOf(selKey);
+ const cell=(k,d)=>{const s=open.find(x=>x.k===k&&x.d===d);if(!s)return '<span class="hm off">fechado</span>';const key=k+d,v=s.score/max,i=keys.indexOf(key),lvl=v>=0.66?3:v>=0.33?2:1;
+  return `<button type="button" class="hm l${lvl} ${key===selKey?'sel':''}" data-a="sel" data-v="${key}" aria-pressed="${key===selKey}" aria-label="${s.label}: oportunidade ${['','baixa','média','alta'][lvl]}">${i>=0?`<b>${i+1}º</b>`:['','baixa','média','alta'][lvl]}${(S.slots||[]).includes(key)?' ✓':''}</button>`};
+ return `<div class="card col" id="mapa"><div class="row mid" style="gap:10px"><h2>Onde cabe mais gente na sua semana</h2>${aiTag('Calculado pela IA')}</div><p>Quanto mais roxo, melhor a chance: pouco pedido de delivery, salão com mesas livres e gente procurando por perto. <b>Toque em um horário.</b></p>
+ <div class="row" style="align-items:stretch"><div style="flex:999 1 430px;min-width:0;overflow-x:auto"><div class="hmgrid"><span></span>${DAYS.map(d=>`<b>${d}</b>`).join('')}${Object.keys(PER).map(k=>`<b style="align-self:center;text-align:left">${PER[k]}</b>`+[0,1,2,3,4,5,6].map(d=>cell(k,d)).join('')).join('')}</div><div class="row mid small" style="gap:14px;margin-top:10px"><span><i class="key l1"></i> baixa</span><span><i class="key l2"></i> média</span><span><i class="key l3"></i> alta chance</span></div></div>
+ ${sel?`<div class="col detail" style="flex:1 1 250px"><b style="font-size:18px">${when(sel)}</b>${rank>=0?`<span class="badge ia">${rank+1}º melhor horário</span>`:''}${slotMeters(sel)}<p style="font-size:14px"><b>O que fazer:</b> ${rank>=0?'abra esse horário para reserva e divulgue.':S.grid[sel.k][sel.d]==='C'?'o salão já lota. Não precisa de oferta aqui.':'há opções melhores. Comece pelos marcados com 1º, 2º e 3º.'}</p>${rank>=0?reserveBtn(sel)+btn('Criar campanha','campSlot',rank,'s'):''}<p class="small">Os horários são editados na aba do Comer Fora. Aqui é só a sugestão.</p></div>`:''}</div></div>`}
+
+function missions(){const t=topSlots()[0],idle=idleStreak(),near=nearClients(),list=[];
+ const pend=SALON.find(i=>!isDone(i[0])),opened=(S.slots||[]).includes(slotKey(t)),camp=campsNow()>0;
+ list.push({done:opened,t:`Abrir ${when(t).toLowerCase()} para reserva`,w:'É o horário com mais folga cruzando delivery e salão.',time:'1 min',a:['Disponibilizar','reserve',slotKey(t)]});
+ list.push({done:camp,t:'Publicar uma campanha neste ciclo',w:idle?'Faz tempo que você não divulga. A IA já deixa arte e legenda prontas.':'Arte e legenda saem prontas, você só revisa.',time:'5 min',a:['Criar campanha','campSlot','0']});
+ list.push(pend?{done:false,t:pend[1],w:'Quem já está na mesa também precisa saber do Comer Fora.',time:'10 min',a:['Marcar como feito','done',pend[0]]}:{done:true,t:'Divulgação no salão completa',w:'Display, adesivo, arte e equipe prontos.'});
+ if(near)list.push({done:false,t:`Chamar de volta ${near} ${near===1?'cliente':'clientes'}`,w:'Estão a 1 selo do brinde.',time:'5 min',a:['Criar convite','opp','voltar']});
+ if(!prepDone())list.push({done:false,t:'Concluir a preparação do salão',w:`Está em ${progress()}% e é um dos requisitos para subir de nível.`,time:'',a:['Abrir preparação','go','preparo']});
+ const todo=list.filter(x=>!x.done),done=list.filter(x=>x.done),focus=idle>=2&&todo.length>1,shown=focus?todo.slice(0,1):todo;
+ const item=(x,i)=>`<div class="mission ${x.done?'ok-m':''}"><span class="num">${x.done?'✓':i+1}</span><div class="col" style="gap:2px;flex:1 1 220px"><b>${esc(x.t)}</b><p class="small">${x.w}${x.time?' · cerca de '+x.time:''}</p></div>${x.done?'':btn(x.a[0],x.a[1],x.a[2],i?'s':'')}</div>`;
+ return `<div class="card col" id="missoes"><div class="row mid" style="gap:10px"><h2>Missões da semana</h2>${aiTag('Ordenadas pela IA')}</div>
+ ${focus?'<div class="alert">A IA reduziu a lista: depois de algumas semanas paradas, um passo de cada vez funciona melhor.</div>':idle?'<p>Você ficou sem divulgar. Comece pela primeira, é a mais rápida.</p>':'<p>Cumprir as missões faz você subir de nível.</p>'}
+ ${shown.length?shown.map(item).join(''):'<p class="ok">Tudo feito nesta semana. Volte depois do próximo ciclo para novas missões.</p>'}${done.map(item).join('')}</div>`}
+
+function results(){const c=S.cycles,l=c[c.length-1],pv=c[c.length-2],t=totals(),show=c.slice(-8),max=Math.max(...show.map(x=>x.ch),1);
+ const delta=(a,b)=>b===undefined?'<span class="small">primeiro ciclo</span>':a===b?'<span class="small">igual ao anterior</span>':`<span class="${a>b?'gain':'loss'}" style="font-size:13px">${a>b?'↑':'↓'} ${Math.abs(a-b)} a ${a>b?'mais':'menos'} que antes</span>`;
+ const kp=(n,v,s)=>`<div class="kp"><span class="small">${n}</span><span class="big">${v}</span>${s}</div>`;
+ return `<div class="card col"><h2>Seus resultados</h2><div class="row">${kp('Clientes novos',l?l.nw:0,l?delta(l.nw,pv&&pv.nw):'<span class="small">sem ciclos ainda</span>')}${kp('Clientes que voltaram',l?l.ret:0,l?delta(l.ret,pv&&pv.ret):'<span class="small">sem ciclos ainda</span>')}${kp('Ganho acumulado',`<span class="${t.res<0?'loss':'gain'}">${brl(t.res)}</span>`,'<span class="small">sem equipe, aluguel e outros custos</span>')}</div>
+ ${c.length?`<div class="chart" role="img" aria-label="Check-ins por ciclo: ${show.map(x=>`ciclo ${x.n}, ${x.ch}`).join('; ')}">${show.map(x=>`<div class="bar-c"><b>${x.ch}</b><div class="stack" style="height:${Math.round(x.ch/max*110)}px"><i style="flex:${x.ret};background:var(--pu)"></i><i style="flex:${x.nw};background:var(--r)"></i></div><span>Ciclo ${x.n}</span><small>${x.camps?'com campanha':'sem campanha'}</small></div>`).join('')}</div><div class="row small" style="gap:14px"><span><i class="key" style="background:var(--r)"></i> novos</span><span><i class="key" style="background:var(--pu)"></i> voltaram</span><span>Cada ciclo são 2 semanas.</span></div>`:'<p class="small">Os números aparecem depois do primeiro ciclo. Use o modo de teste acima para ver.</p>'}</div>`}
+
+const testBar=()=>`<div class="test"><div style="flex:1 1 260px"><b>Modo de teste · só para a demonstração</b><p class="small">Avance o tempo e veja a IA adaptar o painel. ${S.hist&&S.hist.length?`Você avançou ${S.hist.length*2} semanas em teste.`:'Nada disso existiria no produto final.'}</p></div><div class="row" style="gap:8px">${btn('+2 semanas fazendo as missões','adv','on','t')}${btn('+2 semanas sem fazer nada','adv','off','t')}${btn('Voltar','undo','','t',S.hist&&S.hist.length?'':'disabled')}${btn('Apagar teste','wipe','','t',S.hist&&S.hist.length?'':'disabled')}</div></div>`;
+
+const copB=()=>{const ra=rewardAlert();return sec(`${tabs('copiloto')}${testBar()}${hero()}
+ <div class="row" style="align-items:stretch"><div class="card col" style="flex:999 1 520px"><div class="row mid" style="gap:10px"><h2>O que a IA percebeu</h2>${aiTag('Atualiza a cada semana')}</div><div class="insgrid">${insights().map(insightCard).join('')}</div></div>${levelCard()}</div>
+ ${ra||S.editRw?`<div class="alert col" style="gap:8px"><b>${ra?'O brinde do cartão pode estar caro':'Brinde dentro do limite'}</b>${S.editRw?`<div class="card col">${rewardForm()}<div>${btn('Salvar recompensa','editRw','0')}</div></div>`:`<div>${btn('Trocar recompensa','editRw','1','s')}</div>`}</div>`:''}
+ ${weekMap()}${missions()}${results()}
+ <p class="small">A IA deste protótipo é simulada: regras e textos prontos sobre dados fictícios. Nada é publicado nem alterado no iFood.</p>`)};
+V.copiloto=()=>copB();
+
+const KEEP=['cycles','camps','checks','accepted','skip','last','kit','slots','near','sel'];
+const snapState=()=>copy(Object.fromEntries(KEEP.map(k=>[k,S[k]??null])));
+Object.assign(A,{
+ sel:v=>{S.sel=v;if(!$('mapa'))return;render(['sel',v]);if(!document.activeElement.classList.contains('hm'))$('mapa').scrollIntoView({block:'start'});else document.activeElement.scrollIntoView({block:'nearest'});return false},
+ reserve:v=>{modal('No produto, isso abriria a aba do Comer Fora com este horário já preenchido, para você confirmar lá. Nesta demonstração é só ilustrativo.','Simular envio',()=>{S.slots=[...(S.slots||[]),v];const y=scrollY;render();scrollTo(0,y)});return false},
+ done:v=>{if(v==='displays')S.kit=true;S.checks[v]=true},
+ campSlot:v=>{S.camp.obj='atrair';S.camp.slot=+v;S.camp.v=0;go('campanhas');return false},
+ toMissions:()=>{$('missoes').scrollIntoView({behavior:'smooth',block:'start'});return false},
+ adv:v=>{S.hist=[...(S.hist||[]),snapState()];
+  if(v==='on'){if(!campsNow())S.camps.push({cycle:S.cycles.length,obj:'atrair'});S.accepted=true;const p=SALON.find(i=>!isDone(i[0]));if(p)A.done(p[0]);S.checks.remind=true;const k=slotKey(topSlots()[0]);if(!(S.slots||[]).includes(k))S.slots=[...(S.slots||[]),k]}
+  else{S.camps=S.camps.filter(c=>c.cycle!==S.cycles.length);S.accepted=false}
+  runCycle()},
+ undo:()=>{const h=(S.hist||[]).pop();if(h)Object.assign(S,h)},
+ wipe:()=>{if(S.hist&&S.hist.length){Object.assign(S,S.hist[0]);S.hist=[]}}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v||'';if(A[a](v)===false)return;if(a!=='go'&&a!=='askReset'&&a!=='ramo')render([a,v])});
+document.addEventListener('input',e=>{const el=e.target,b=el.dataset.b;if(!b||el.type==='checkbox')return;const v=el.value;
+ if(b==='T'||b==='C'){S[b]=v;S.edited=true;const k=b==='T'?'price':'cost',x=document.querySelector(`[data-b="d${k}"]`);if(x&&(S.d2||{})[k]===undefined)x.value=v;const r=document.querySelector(`[data-b="${k}"]`);if(r&&S.type==='Prato principal'&&(S.rw[S.ramo+S.type]||{})[k]===undefined)r.value=v}
+  else if(b==='dname'||b==='dprice'||b==='dcost'){S.d2={...S.d2,[b.slice(1)]:v};S.edited=true}
+ else if(b==='name'||b==='price'||b==='cost'){const key=S.ramo+S.type;S.rw[key]={...S.rw[key],[b]:v};S.edited=true}
+ else if(b.startsWith('reg.'))S.reg[b.slice(4)]=v;
+ else if(b==='extra'){S.camp.extra=v;$('count').textContent=`${v.length} de ${EXTRA} caracteres`;const bad=blocked(v);$('block').hidden=!bad;document.querySelector('[data-a=publish]').disabled=bad;drawPost()}
+ else S[b]=v;
+ if($('errs'))$('errs').innerHTML='';live();save()});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.cat!==undefined){setCat(el.value);return}
+ if(el.dataset.check){el.checked?S.checks[el.dataset.check]=true:delete S.checks[el.dataset.check];const y=scrollY,k=el.dataset.check;render();scrollTo(0,y);document.querySelector(`[data-check="${k}"]`).focus({preventScroll:true})}
+ else if(el.dataset.b==='useSim')toggleSim(el.checked);
+ else if(el.dataset.b==='terms'){S.terms=el.checked;document.querySelector('[data-a=register]').disabled=!el.checked;save()}
+ else if(el.dataset.photo){const f=el.files[0];if(!f)return;if(!/image\/(png|jpeg)/.test(f.type)||f.size>2*1024*1024){$('photoMsg').textContent='Use PNG ou JPG de até 2 MB.';return}const r=new FileReader();r.onload=async()=>{const k=el.dataset.photo,im=await loadImg(r.result);if(!im){$('photoMsg').textContent='Não foi possível ler essa imagem.';return}const f=Math.min(1,(k==='logo'?400:1100)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*f);c.height=Math.round(im.height*f);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photos[k]=c.toDataURL(k==='logo'?'image/png':'image/jpeg',.8);if(k!=='logo'&&S.screen==='campanhas')S.camp.photo=k;render()};r.readAsDataURL(f)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b)b.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement.dataset.info)document.activeElement.blur()});
+document.addEventListener('wheel',e=>{if(e.target.type==='number'&&e.target===document.activeElement)e.target.blur()},{passive:true,capture:true});
+$('logoIcon').innerHTML=icon('store',32);
+render();
+</script>
+</body>
+</html>

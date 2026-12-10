@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotaí</title>
+<meta name="description" content="Lotaí, copiloto do iFood pra Comer Fora: simule se o programa se paga, prepare o salão e encha os horários vazios. Protótipo de case, não oficial, com dados fictícios e IA simulada.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="notice">Protótipo de case, não oficial · dados fictícios · IA simulada</div>
+<header><div class="w" style="gap:6px"><div class="row mid between"><div class="logo"><span id="logoIcon"></span><span style="display:flex;flex-direction:column;line-height:1"><span class="nome">Lot<span class="ai">aí</span></span><span style="font:700 12px Figtree,sans-serif;color:var(--gr);margin-top:3px">Copiloto do iFood pra Comer Fora</span></span></div><button class="btn s" data-a="askReset">Reiniciar demonstração</button></div><nav id="nav" aria-label="Etapas"></nav></div></header>
+<main id="app"><section><div class="w"><h1>Quanto o seu salão pode ganhar?</h1><p>Carregando o simulador…</p></div></section></main>
+<div id="modal"></div>
+<noscript><p style="padding:20px">O Lotaí precisa de JavaScript ligado.</p></noscript>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/estado.js"></script>
+<script defer src="js/regras.js"></script>
+<script defer src="js/ia.js"></script>
+<script defer src="js/componentes.js"></script>
+<script defer src="js/arte.js"></script>
+<script defer src="js/telas/inicio.js"></script>
+<script defer src="js/telas/simular.js"></script>
+<script defer src="js/telas/resultado.js"></script>
+<script defer src="js/telas/cadastro.js"></script>
+<script defer src="js/telas/preparacao.js"></script>
+<script defer src="js/telas/copiloto.js"></script>
+<script defer src="js/telas/campanhas.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>

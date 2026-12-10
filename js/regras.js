@@ -82,6 +82,8 @@ const isDone=id=>!!S.checks[id];
 const required=()=>PREP.flatMap(s=>s.items.map(i=>i[0])).filter(id=>id!=='displays'||S.kit);
 const progress=()=>{const all=PREP.flatMap(s=>s.items.map(i=>i[0]));return Math.round(all.filter(isDone).length/all.length*100)};
 const prepDone=()=>required().every(isDone);
+/* Disponibilizar um horário para reserva (ilustrativo). */
+const reserveSlot=v=>{if(!(S.slots||[]).includes(v))S.slots=[...(S.slots||[]),v];S.reservouNoCiclo=true};
 const markDone=v=>{if(v==='displays')S.kit=true;S.checks[v]=true};
 
 /* ---------- Ciclos (seção 5.3) ---------- */
@@ -95,11 +97,11 @@ function runCycle(){const c=CFG.cycle,m=calc(),n=S.cycles.length+1;
  const ret=Math.floor(CFG.returnRate*totals().nw), fee=n<=CFG.freeCycles?0:CFG.fee/2;
  const res=nwF*m.M1+ret*(m.Mn-m.R/S.N)-fee;
  S.last=actions()[0];
- S.cycles.push({n,nw:nwF,ret,ch:nwF+ret,res,fee,camps:campsNow()});S.accepted=false;S.skip=0}
+ S.cycles.push({n,nw:nwF,ret,ch:nwF+ret,res,fee,camps:campsNow()});S.accepted=false;S.skip=0;S.reservouNoCiclo=false}
 
 /* Modo de teste: +2 semanas, Voltar, Apagar teste. */
 function advance(v){S.hist=[...(S.hist||[]),snapState()];
- if(v==='on'){if(!campsNow())S.camps.push({cycle:S.cycles.length,obj:'atrair'});S.accepted=true;const p=SALON.find(i=>!isDone(i[0]));if(p)markDone(p[0]);S.checks.remind=true;const k=slotKey(topSlots()[0]);if(!(S.slots||[]).includes(k))S.slots=[...(S.slots||[]),k]}
+ if(v==='on'){if(!campsNow())S.camps.push({cycle:S.cycles.length,obj:'atrair'});S.accepted=true;const p=SALON.find(i=>!isDone(i[0]));if(p)markDone(p[0]);S.checks.remind=true;reserveSlot(slotKey(topSlots()[0]))}
  else{S.camps=S.camps.filter(c=>c.cycle!==S.cycles.length);S.accepted=false}
  runCycle()}
 const undoTest=()=>{const h=(S.hist||[]).pop();if(h)Object.assign(S,h)};

@@ -4,10 +4,10 @@
 const KEY='lotai-v1', MKEY=KEY+'-membro', LAST=KEY+'-ultimo';
 const copy=o=>JSON.parse(JSON.stringify(o));
 
-function fresh(){const r=CFG.ramos.br;return{profile:'novo',art:'',near:0,screen:'simular',ramo:'br',T:r.T,C:r.C,grid:copy(CFG.grid),type:'Sobremesa',slots:[],hist:[],sel:null,rw:{},d2:{},useSim:true,snap:null,N:5,edited:false,text:'',simulated:false,reg:{},tables:20,occ:['Ao ar livre'],photos:{},terms:false,registered:false,checks:{},kit:false,date:'',cycles:[],camps:[],accepted:false,skip:0,last:null,camp:{obj:'atrair',slot:0,tone:'desc',v:0,extra:'',color:'Vermelho'}}}
+function fresh(){const r=CFG.ramos.br;return{profile:'novo',art:'',near:0,screen:'simular',ramo:'br',T:r.T,C:r.C,grid:copy(CFG.grid),type:'Sobremesa',slots:[],hist:[],sel:null,rw:{},d2:{},useSim:true,snap:null,N:5,edited:false,text:'',simulated:false,reg:{},tables:20,occ:['Ao ar livre'],photos:{},terms:false,registered:false,checks:{},kit:false,date:'',cycles:[],camps:[],accepted:false,skip:0,last:null,reservouNoCiclo:false,camp:{obj:'atrair',slot:0,tone:'desc',v:0,extra:'',color:'Vermelho'}}}
 
 /* Perfil de exemplo: Quintal da Nina, há 6 semanas no programa. */
-function member(){const m=fresh();return Object.assign(m,{rw:{brSobremesa:{name:'Pudim'}},profile:'membro',screen:'copiloto',simulated:true,registered:true,terms:true,kit:true,near:3,art:'o',
+function member(){const m=fresh();return Object.assign(m,{rw:{brSobremesa:{name:'Pudim'}},d2:{name:'Parmegiana de frango'},profile:'membro',screen:'copiloto',simulated:true,registered:true,terms:true,kit:true,near:3,art:'o',
  reg:{nome:'Quintal da Nina',end:'Rua do Quintal, 30 (exemplo)',desc:'Almoço caseiro e jantar no quintal'},
  checks:{print:true,test:true,photo:true,confirm:true,apply:true,date:true,cashier:true},date:'2026-10-29',
  cycles:[{n:1,nw:5,ret:0,ch:5,res:60,fee:0,camps:1},{n:2,nw:5,ret:1,ch:6,res:85,fee:0,camps:1},{n:3,nw:3,ret:3,ch:6,res:111,fee:0,camps:0}],

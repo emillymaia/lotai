@@ -57,4 +57,4 @@ const GAINS=[['store','var(--r)','Mais movimento no salão','Seu restaurante apa
 const SALON=[['art','Arte de mesa com QR posicionada'],['displays','Displays do kit nas mesas e no balcão'],['sticker','Adesivo da equipe fixado'],['checkin','Equipe convida a fazer check-in']];
 const EXTRA=40;
 /* Campos guardados pelo modo de teste (Voltar / Apagar teste). */
-const KEEP=['cycles','camps','checks','accepted','skip','last','kit','slots','near','sel'];
+const KEEP=['cycles','camps','checks','accepted','skip','last','kit','slots','near','sel','reservouNoCiclo'];

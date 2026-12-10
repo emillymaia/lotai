@@ -45,7 +45,7 @@ const A={
  copy:()=>{const c=caption(contexto()),t=S.camp.obj==='salao'?c:c+'\n'+link();const no=()=>$('copyMsg').textContent='Não foi possível copiar. Selecione o texto acima.';try{navigator.clipboard.writeText(t).then(()=>$('copyMsg').textContent=S.camp.obj==='salao'?'Convite copiado.':'Legenda copiada.',no)}catch(e){no()}return false},
  publish:()=>{S.camps.push({cycle:S.cycles.length,obj:S.camp.obj});if(S.camp.obj==='salao')S.checks.art=true;render();$('pubMsg').textContent='Registrada! Ela conta no próximo ciclo do copiloto.';return false},
  sel:v=>{S.sel=v;if(!$('mapa'))return;render(['sel',v]);if(!document.activeElement.classList.contains('hm'))$('mapa').scrollIntoView({block:'start'});else document.activeElement.scrollIntoView({block:'nearest'});return false},
- reserve:v=>{modal('No produto, isso abriria a aba do Comer Fora com este horário já preenchido, para você confirmar lá. Nesta demonstração é só ilustrativo.','Simular envio',()=>{S.slots=[...(S.slots||[]),v];keepScroll(render)});return false},
+ reserve:v=>{modal('No produto, isso abriria a aba do Comer Fora com este horário já preenchido, para você confirmar lá. Nesta demonstração é só ilustrativo.','Simular envio',()=>{reserveSlot(v);keepScroll(render)});return false},
  done:v=>markDone(v),
  campSlot:v=>{S.camp.obj='atrair';S.camp.slot=+v;S.camp.v=0;go('campanhas');return false},
  toMissions:()=>{$('missoes').scrollIntoView({behavior:'smooth',block:'start'});return false},

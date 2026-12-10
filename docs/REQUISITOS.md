@@ -187,7 +187,7 @@ Copiar `check()` e `errors()` com as mensagens literais.
 6. Bloco "IA do Lotaí" com 3 ganhos e os botões dentro: "Quero me cadastrar!" e "Ajustar dados"; no prejuízo, "Ajustar dados" e "Cadastrar mesmo assim".
 
 ### RF4. Cadastro
-1. Dados do restaurante pré-preenchidos por ramo e editáveis; categoria é uma lista dos 5 ramos e trocar preserva o que foi digitado.
+1. Dados do restaurante editáveis e **obrigatórios** (nome, endereço, bairro, horário, descrição, número de mesas). **[NOVO]** O nome começa vazio; os demais vêm pré-preenchidos por ramo, sem "(exemplo)". Categoria é uma lista dos 5 ramos e trocar preserva o que foi digitado.
 2. Mesas, ocasiões e imagens opcionais (logo, salão, prato).
 3. "Usar dados da simulação" marcado por padrão: mostra o resumo e pede nome do prato e do brinde (obrigatórios).
 4. Desmarcado: mostra grade, prato, brinde e selos (2 a 5) para editar. Marcar de novo restaura os valores da simulação e mantém os nomes.
@@ -219,6 +219,7 @@ Regras do modo de teste: copiar `adv`, `undo`, `wipe` e a lista `KEEP`; **[NOVO]
 2. Horário (os 3 melhores), tom (Descontraído, Elegante, Família), cor (4).
 3. Foto na arte: prato, salão ou sem foto; envio das imagens na própria tela.
 4. Frase extra com até 40 caracteres e contador.
+4a. **[NOVO]** "Incluir no post": endereço (ligado por padrão), horário e descrição entram na arte e na legenda. Material de salão não leva esses dados.
 5. Prévia da arte 1080×1080 (copiar `drawPost()`); texto se ajusta para não quebrar.
 6. Legenda, "Gerar outra", "Copiar" e "Marcar como publicada" (ou "colocada nas mesas").
 7. Material de salão não anuncia o 2 por 1 e mantém o QR de demonstração.
@@ -234,7 +235,7 @@ Todo texto "da IA" sai de `js/ia.js`, por funções puras que recebem um **conte
 | Variável | Origem |
 |---|---|
 | `quem`, `ramo` | tipo de cozinha |
-| `nome`, `artigo` | cadastro |
+| `nome`, `end`, `bairro`, `hora`, `desc` | cadastro (sem artigo: as legendas foram reescritas para funcionar com qualquer nome) |
 | `prato` | nome do prato do 2 por 1 (pode ser vazio) |
 | `brinde` | nome do brinde, ou o tipo ("uma sobremesa") |
 | `N`, `M1`, `precisa`, `cartao` | cálculos |

@@ -263,3 +263,54 @@ test('escape de texto digitado',()=>{
  const {run}=novoApp();
  assert.equal(run(`esc('<img src=x onerror="a">&\\'')`),'&lt;img src=x onerror=&quot;a&quot;&gt;&amp;&#39;');
 });
+
+/* ---------- Cadastro: dados do restaurante ---------- */
+test('nome do restaurante começa vazio; demais dados vêm preenchidos, sem "(exemplo)"',()=>{
+ const {run}=novoApp();
+ for(const k of Object.keys(RAMOS)){
+  run(`S=fresh();S.ramo='${k}'`);
+  assert.equal(run("reg('nome')"),'',k);
+  for(const f of ['end','bairro','hora','desc']){const v=run(`reg('${f}')`);assert.ok(v&&v.trim(),`${k}.${f}`);assert.doesNotMatch(v,/\(exemplo\)/i)}
+ }
+ run('S=member()');
+ assert.doesNotMatch(run("JSON.stringify(S.reg)"),/\(exemplo\)/i);
+});
+test('dados do restaurante são obrigatórios no Cadastro (depois de tentar avançar)',()=>{
+ const {run}=novoApp();
+ run("S=fresh();S.screen='cadastro';tried=false");
+ assert.equal(run("check('reg.nome')"),null,'antes de tentar, sem erro');
+ run('tried=true');
+ assert.equal(run("check('reg.nome').msg"),'Informe o nome do restaurante.');
+ assert.match(run('errors().join()'),/Nome do restaurante/);
+ run("S.reg.nome='Bar do Zé'");assert.equal(run("check('reg.nome')"),null);
+ for(const f of ['end','bairro','hora','desc']){run(`S.reg.${f}='  '`);assert.equal(run(`check('reg.${f}').level`),'error',f)}
+ for(const v of ["''","0","-2","2.5"]){run(`S.tables=${v}`);assert.equal(run("check('tables').level"),'error',`mesas=${v}`)}
+ run('S.tables=12');assert.equal(run("check('tables')"),null);
+ run("S.screen='simular';S.reg.nome=''");assert.equal(run("check('reg.nome')"),null,'só vale no Cadastro');
+});
+
+/* ---------- Campanhas: legenda sem artigo e dados do restaurante ---------- */
+test('legendas não usam artigo antes do nome',()=>{
+ const {run}=novoApp();
+ run("S=member();S.reg.nome='Bar do Zé'");
+ for(const o of ['atrair','voltar'])for(const tom of ['desc','eleg','fam'])for(let v=0;v<3;v++){
+  run(`S.camp.obj='${o}';S.camp.tone='${tom}';S.camp.v=${v}`);
+  assert.doesNotMatch(run('caption(contexto())'),/\b(n[ao]|d[ao]|ao|à|[ao]) Bar do Zé/,`${o}/${tom}/${v}`);
+ }
+});
+test('endereço entra na legenda por padrão; horário e descrição são opcionais; salão não leva',()=>{
+ const {run}=novoApp();
+ run("S=member();S.camp.obj='atrair'");
+ let c=run('caption(contexto())');
+ assert.match(c,/ Endereço: Rua do Quintal, 30, Vila Jardim\.$/);
+ assert.doesNotMatch(c,/Horário:/);
+ run("S.camp.info={end:true,hora:true,desc:true}");
+ c=run('caption(contexto())');
+ assert.match(c,/Almoço caseiro e jantar no quintal\. Endereço: .+\. Horário: 11h às 23h, todos os dias\.$/);
+ run("S.camp.info={end:false,hora:false,desc:false}");
+ assert.doesNotMatch(run('caption(contexto())'),/Endereço|Horário/);
+ run("S.camp.info={end:true};S.camp.obj='salao'");
+ assert.doesNotMatch(run('caption(contexto())'),/Endereço/);
+ run("S.camp.obj='voltar';S.camp.info=undefined");
+ assert.match(run('caption(contexto())'),/Endereço: Rua do Quintal/,'estado antigo sem info usa o padrão');
+});

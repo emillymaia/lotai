@@ -15,7 +15,7 @@ function go(s){tried=false;S.screen=s;render();window.scrollTo(0,0)}
 function enter(profile,screen){save();S=profile==='membro'?(load(MKEY)||member()):(load(KEY)||fresh());S.screen=screen||(profile==='membro'?'copiloto':S.screen==='inicio'?'simular':S.screen);render();window.scrollTo(0,0)}
 const keepScroll=fn=>{const y=scrollY;fn();scrollTo(0,y)};
 
-function setCat(k){const r=reward(),art=S.art||preset().art;['nome','end','bairro','hora','desc'].forEach(x=>S.reg[x]=reg(x));delete S.reg.cat;S.art=art;S.ramo=k;S.rw[k+S.type]={name:r.typed,price:r.price,cost:r.cost};render();$('f-cat').focus({preventScroll:true})}
+function setCat(k){const r=reward();['nome','end','bairro','hora','desc'].forEach(x=>S.reg[x]=reg(x));delete S.reg.cat;S.ramo=k;S.rw[k+S.type]={name:r.typed,price:r.price,cost:r.cost};render();$('f-cat').focus({preventScroll:true})}
 function toggleSim(on){const r=reward(),d=dish();S.useSim=on;
  if(!on)S.snap=copy({d2:S.d2,grid:S.grid,type:S.type,N:S.N,reward:{name:r.typed,price:r.price,cost:r.cost}});
  else if(S.snap){const p=S.snap,same=p.type===S.type;S.d2={...p.d2,name:d.typed||p.d2.name};S.grid=p.grid;S.type=p.type;S.N=p.N;S.rw[S.ramo+S.type]={...p.reward,name:same&&r.typed?r.typed:p.reward.name};S.snap=null}
@@ -41,7 +41,7 @@ const A={
  member:()=>{enter('membro');return false},
  newsim:()=>{enter('novo','simular');return false},
  opp:v=>{S.camp.obj=v;S.camp.slot=0;S.camp.v=0;go('campanhas');return false},
- obj:v=>{S.camp.obj=v;S.camp.v=0},slot:v=>{S.camp.slot=+v},tone:v=>{S.camp.tone=v;S.camp.v=0},color:v=>{S.camp.color=v},photo:v=>{S.camp.photo=v},again:()=>{S.camp.v++},
+ obj:v=>{S.camp.obj=v;S.camp.v=0},slot:v=>{S.camp.slot=+v},tone:v=>{S.camp.tone=v;S.camp.v=0},color:v=>{S.camp.color=v},photo:v=>{S.camp.photo=v},info:v=>{const i=campInfo();i[v]=!i[v];S.camp.info=i},again:()=>{S.camp.v++},
  copy:()=>{const c=caption(contexto()),t=S.camp.obj==='salao'?c:c+'\n'+link();const no=()=>$('copyMsg').textContent='Não foi possível copiar. Selecione o texto acima.';try{navigator.clipboard.writeText(t).then(()=>$('copyMsg').textContent=S.camp.obj==='salao'?'Convite copiado.':'Legenda copiada.',no)}catch(e){no()}return false},
  publish:()=>{S.camps.push({cycle:S.cycles.length,obj:S.camp.obj});if(S.camp.obj==='salao')S.checks.art=true;render();$('pubMsg').textContent='Registrada! Ela conta no próximo ciclo do copiloto.';return false},
  sel:v=>{S.sel=v;if(!$('mapa'))return;render(['sel',v]);if(!document.activeElement.classList.contains('hm'))$('mapa').scrollIntoView({block:'start'});else document.activeElement.scrollIntoView({block:'nearest'});return false},

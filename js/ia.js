@@ -37,10 +37,19 @@ const campOffer=x=>x.objetivo==='salao'?{big:'Junte selos',sub:`${x.N} selos val
  :{big:cap(x.brindeNome),sub:`ao completar ${x.N} selos`,txt:x.brinde+' ao completar o cartão'};
 
 /* Campanhas · legenda ou convite de salão (3 variações por objetivo e tom) */
-function caption(x){const s=x.slot,o=campOffer(x),map={dia:LONG[s.d],Dia:cap(LONG[s.d]),per:PERNO[s.k],nome:x.nome,a:x.artigo,ao:x.artigo==='a'?'à':'ao',oferta:o.txt,n:x.N};
+function caption(x){const s=x.slot,o=campOffer(x),map={dia:LONG[s.d],Dia:cap(LONG[s.d]),per:PERNO[s.k],nome:x.nome,oferta:o.txt,n:x.N};
  const txt=CAPS[x.objetivo][x.tom][x.variacao%3].replace(/\{(\w+)\}/g,(_,k)=>map[k]);
  /* Convite de salão: lembra o brinde do cartão (nunca o 2 por 1). */
- return x.objetivo==='salao'?`${txt} Com ${x.N} selos, você ganha ${x.brinde}.`:txt}
+ if(x.objetivo==='salao')return `${txt} Com ${x.N} selos, você ganha ${x.brinde}.`;
+ return [txt,...infoPost(x).map(l=>l.legenda)].join(' ')}
+
+/* Dados do restaurante escolhidos para o post: texto da arte e da legenda. */
+const ponto=t=>/[.!?]$/.test(t)?t:t+'.';
+function infoPost(x){const i=x.info||{},out=[];
+ if(i.desc&&x.desc)out.push({id:'desc',arte:x.desc,legenda:ponto(cap(x.desc))});
+ if(i.end&&x.end){const e=[x.end,x.bairro].filter(Boolean).join(', ');out.push({id:'end',arte:e,legenda:`Endereço: ${ponto(e)}`})}
+ if(i.hora&&x.hora)out.push({id:'hora',arte:x.hora,legenda:`Horário: ${ponto(x.hora)}`});
+ return out}
 
 /* Copiloto · destaque "Insight da IA de hoje" (vale a primeira condição verdadeira) */
 function heroTexto(x){const t=x.top[0],T=cap(t.texto),l=x.ultimo,pv=x.anterior;

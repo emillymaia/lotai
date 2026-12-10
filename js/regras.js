@@ -17,13 +17,16 @@ function reward(){const main=S.type==='Prato principal',ex=main?[S.T,S.C]:preset
 function dish(){const d=S.d2||{},typed=d.name||'';return{typed,name:typed.trim()&&!blockedName(typed)?typed.trim():'',price:d.price??S.T,cost:d.cost??S.C}}
 /* M1 = P − 2K (ganho no 2 por 1) · Mn = T − C · cartão = M1 + (N−1)·Mn − R */
 function calc(){const T=num(S.T),C=num(S.C),R=num(reward().cost),d=dish(),P=num(d.price),K=num(d.cost),M1=P-2*K,Mn=T-C;const need=M1>0?Math.ceil(CFG.fee/M1):null;return{T,C,P,K,R,M1,Mn,need,card:M1+(S.N-1)*Mn-R}}
-const regDefault=k=>{const p=preset();if(k==='cat')return p.label;if(k==='hora'){const closed=DAYS.map((d,i)=>Object.keys(PER).every(x=>S.grid[x][i]==='F')?LONG[i]:null).filter(Boolean);const lunch=S.grid.A.some(v=>v!=='F'),din=S.grid.J.some(v=>v!=='F');return `${lunch?'11h':'15h'} às ${din?'23h':'18h'}`+(closed.length?`, fecha ${closed.join(' e ')}`:', todos os dias')}return p[k]};
+const regDefault=k=>{const p=preset();if(k==='nome')return '';if(k==='cat')return p.label;if(k==='hora'){const closed=DAYS.map((d,i)=>Object.keys(PER).every(x=>S.grid[x][i]==='F')?LONG[i]:null).filter(Boolean);const lunch=S.grid.A.some(v=>v!=='F'),din=S.grid.J.some(v=>v!=='F');return `${lunch?'11h':'15h'} às ${din?'23h':'18h'}`+(closed.length?`, fecha ${closed.join(' e ')}`:', todos os dias')}return p[k]};
 const reg=k=>S.reg[k]!==undefined?S.reg[k]:regDefault(k);
 
 /* ---------- Validações (mensagens literais do protótipo) ---------- */
 const err=msg=>({level:'error',msg}), warn=msg=>({level:'warn',msg});
 let tried=false;
 function check(f){const L=CFG.limits,T=num(S.T),r=reward();
+ /* Dados do restaurante: obrigatórios no Cadastro, depois de tentar avançar. */
+ if(f in REG_OBRIG)return S.screen==='cadastro'&&tried&&!String(reg(f.slice(4))??'').trim()?{level:'error',pre:'Obrigatório. ',msg:`Informe ${REG_OBRIG[f]}.`}:null;
+ if(f==='tables'){if(S.screen!=='cadastro'||!tried)return null;const v=num(S.tables);return isNaN(v)||v<=0||v%1?err('Informe o número de mesas, um número inteiro maior que zero.'):null}
  if(S.screen==='cadastro'&&tried&&(f==='dname'&&!dish().typed.trim()||f==='name'&&!r.typed.trim()))return{level:'error',pre:'Obrigatório. ',msg:f==='dname'?'Informe o nome do prato.':'Informe o nome do item.'};
  if(f==='dname')return blockedName(dish().typed)?err('Escreva só o nome do prato, sem desconto, %, R$ ou “grátis”. As ofertas são as autorizadas pelo programa.'):null;
  if(f==='dprice'||f==='dcost'){const d=dish(),pr=f==='dprice',v=num(pr?d.price:d.cost),lim=pr?L.T:L.C,P=num(d.price),faixa=`Use um valor entre ${money(lim[0])} e ${money(lim[1])}.`;
@@ -50,7 +53,7 @@ function check(f){const L=CFG.limits,T=num(S.T),r=reward();
   if(v/T<L.veryLow)return warn(`Custo muito baixo. Confira se inclui todos os ingredientes. ${ideal}`)}
  if(f==='price'&&T>0&&v>T)return warn('A recompensa custa mais que o prato principal. Confira se é isso mesmo.');
  return null}
-function errors(){const e=[],n={T:'Preço do prato',C:'Custo do prato',price:'Preço da recompensa',cost:'Custo da recompensa',name:'Nome do brinde',dname:'Nome do prato do 2 por 1',dprice:'Preço do prato do 2 por 1',dcost:'Custo do prato do 2 por 1'};for(const f in n){const c=check(f);if(c&&c.level==='error')e.push(`<b>${n[f]}:</b> ${c.msg.split('. ')[0].replace(/\.$/,'')}.`)}if(!openSlots().length)e.push('Marque pelo menos um horário em que o salão abre.');return e}
+function errors(){const e=[],n={T:'Preço do prato',C:'Custo do prato',price:'Preço da recompensa',cost:'Custo da recompensa',name:'Nome do brinde',dname:'Nome do prato do 2 por 1',dprice:'Preço do prato do 2 por 1',dcost:'Custo do prato do 2 por 1','reg.nome':'Nome do restaurante','reg.end':'Endereço','reg.bairro':'Bairro','reg.hora':'Horário','reg.desc':'Descrição',tables:'Número de mesas'};for(const f in n){const c=check(f);if(c&&c.level==='error')e.push(`<b>${n[f]}:</b> ${c.msg.split('. ')[0].replace(/\.$/,'')}.`)}if(!openSlots().length)e.push('Marque pelo menos um horário em que o salão abre.');return e}
 function rewardAlert(){const r=reward(),ratio=num(r.cost)/num(r.price);return ratio>CFG.limits.rewardWarn?{r,ratio}:null}
 
 /* ---------- Horários (seção 5.1) ---------- */
@@ -115,6 +118,7 @@ function level(){const t=totals().ch,p=S.camps.length,pd=prepDone();
 
 /* ---------- Campanhas ---------- */
 const artPhoto=()=>{const c=S.camp;if(c.obj==='salao'||c.photo==='none')return '';if(c.photo&&S.photos[c.photo])return c.photo;const first=c.obj==='atrair'?['prato','salao']:['salao','prato'];return first.find(k=>S.photos[k])||''};
+const campInfo=()=>({...INFO_PADRAO,...(S.camp.info||{})});
 const campSlot=()=>topSlots()[S.camp.slot]||topSlots()[0];
 const link=()=>{const s=campSlot();return 'exemplo.test/c/'+reg('nome').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+DAYS[s.d].toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')};
 
@@ -122,7 +126,7 @@ const link=()=>{const s=campSlot();return 'exemplo.test/c/'+reg('nome').toLowerC
 function contexto(){const p=preset(),m=calc(),t=topSlots(),c=S.cycles,l=c[c.length-1],pv=c[c.length-2],r=reward(),d=dish(),idle=idleStreak(),ra=rewardAlert();
  return{
   quem:p.quem,ramo:S.ramo,ramoLabel:p.label,
-  nome:reg('nome'),artigo:S.art||p.art,
+  nome:String(reg('nome')||'').trim(),end:String(reg('end')||'').trim(),bairro:String(reg('bairro')||'').trim(),hora:String(reg('hora')||'').trim(),desc:String(reg('desc')||'').trim(),info:campInfo(),
   prato:d.name.toLowerCase(),brinde:r.name.toLowerCase(),pratoNome:d.name,brindeNome:r.name,
   N:S.N,T:m.T,C:m.C,M1:m.M1,Mn:m.Mn,P:m.P,K:m.K,R:m.R,precisa:m.need,cartao:m.card,
   top:t.map(s=>({d:s.d,k:s.k,key:slotKey(s),score:s.score,texto:LONG[s.d]+' '+PERNO[s.k],data:slotData(s.k,s.d)})),

@@ -12,19 +12,19 @@ const CFG={
  ramos:{
   br:{label:'Brasileira',sug:[25,60],T:40,C:14,orders:{A:1,T:0.25,J:0.7},demand:{A:0.9,T:0.35,J:0.75},reach:1200,
    ex:{Bebida:[7,3],Sobremesa:[14,5],Entrada:[18,6]},
-   nome:'Cantina da Praça',art:'a',quem:'um restaurante de comida brasileira',end:'Rua das Flores, 100 (exemplo)',bairro:'Bairro Jardim (exemplo)',desc:'Comida caseira em clima de praça'},
+   quem:'um restaurante de comida brasileira',end:'Rua das Flores, 100',bairro:'Bairro Jardim',desc:'Comida caseira em clima de praça'},
   hb:{label:'Hamburgueria',sug:[30,70],T:45,C:17,orders:{A:0.5,T:0.3,J:1},demand:{A:0.55,T:0.4,J:0.95},reach:1500,
    ex:{Bebida:[7,3],Sobremesa:[16,6],Entrada:[20,7]},
-   nome:'Brasa do Bairro',art:'a',quem:'uma hamburgueria',end:'Av. Central, 250 (exemplo)',bairro:'Bairro Novo (exemplo)',desc:'Hambúrguer na brasa e mesa na calçada'},
+   quem:'uma hamburgueria',end:'Av. Central, 250',bairro:'Bairro Novo',desc:'Hambúrguer na brasa e mesa na calçada'},
   pz:{label:'Pizzaria',sug:[35,80],T:50,C:16,orders:{A:0.3,T:0.2,J:1},demand:{A:0.4,T:0.3,J:1},reach:1400,
    ex:{Bebida:[7,3],Sobremesa:[25,9],Entrada:[22,8]},
-   nome:'Forno da Esquina',art:'o',quem:'uma pizzaria',end:'Rua do Forno, 45 (exemplo)',bairro:'Vila Exemplo',desc:'Pizza de forno a lenha para dividir'},
+   quem:'uma pizzaria',end:'Rua do Forno, 45',bairro:'Vila Exemplo',desc:'Pizza de forno a lenha para dividir'},
   jp:{label:'Japonesa',sug:[50,150],T:70,C:28,orders:{A:0.55,T:0.2,J:1},demand:{A:0.6,T:0.3,J:0.9},reach:900,
    ex:{Bebida:[8,3],Sobremesa:[18,6],Entrada:[28,10]},
-   nome:'Kiri Sushi (exemplo)',art:'o',quem:'um restaurante japonês',end:'Alameda das Cerejeiras, 12 (exemplo)',bairro:'Jardim Exemplo',desc:'Combinados frescos em salão tranquilo'},
+   quem:'um restaurante japonês',end:'Alameda das Cerejeiras, 12',bairro:'Jardim Exemplo',desc:'Combinados frescos em salão tranquilo'},
   cf:{label:'Café',sug:[15,50],T:28,C:9,orders:{A:0.8,T:1,J:0.3},demand:{A:0.7,T:0.95,J:0.45},reach:800,
    ex:{Bebida:[7,2],Sobremesa:[9,3],Entrada:[12,4]},
-   nome:'Café Varanda',art:'o',quem:'um café',end:'Praça do Sol, 8 (exemplo)',bairro:'Centro (exemplo)',desc:'Café coado, bolo e mesa sem pressa'}
+   quem:'um café',end:'Praça do Sol, 8',bairro:'Centro',desc:'Café coado, bolo e mesa sem pressa'}
  },
  cases:{br:['Sabor da Vila','Panela Boa','Casa Jardim'],hb:['Chapa 12','Burger do Porto','Quintal Burger'],pz:['Massa Fina','Dona Redonda','Quatro Cantos'],jp:['Mar e Arroz','Sora','Nuvem Sushi'],cf:['Grão da Rua','Xícara Azul','Pão de Tarde']}
 };
@@ -40,15 +40,15 @@ const PREP=[
 ];
 const TONES={desc:'Descontraído',eleg:'Elegante',fam:'Família'};
 const CAPS={
- atrair:{desc:['Bora quebrar a rotina? {Dia} {per} n{a} {nome}: {oferta}. Chama alguém e vem!','Sua mesa de {dia} já está esperando. N{a} {nome}, {oferta}.','Delivery é bom, mas aqui sai quentinho da cozinha. {Dia} {per}, {oferta} n{a} {nome}.'],
-  eleg:['{Dia} {per}, {a} {nome} convida você a uma boa mesa: {oferta}.','Para conhecer sem pressa: {oferta}. {Dia}, n{a} {nome}.','Uma pausa bem servida. {Dia} {per} n{a} {nome}, {oferta}.'],
-  fam:['Junta o pessoal! {Dia} {per} n{a} {nome}: {oferta}.','Mesa cheia de conversa n{a} {nome}. {Dia}, {oferta}.','{Dia} é dia de comer junto. N{a} {nome}, {oferta}.']},
+ atrair:{desc:['Bora quebrar a rotina? {Dia} {per}: {oferta}. {nome} te espera, chama alguém e vem!','Sua mesa de {dia} já está esperando. {nome}: {oferta}.','Delivery é bom, mas na mesa sai quentinho da cozinha. {nome}, {dia} {per}: {oferta}.'],
+  eleg:['{nome} convida você a uma boa mesa {dia} {per}: {oferta}.','Para conhecer sem pressa: {oferta}. {Dia} {per}, {nome}.','Uma pausa bem servida. {nome}, {dia} {per}: {oferta}.'],
+  fam:['Junta o pessoal! {Dia} {per} é dia de {nome}: {oferta}.','Mesa cheia de conversa é com {nome}. {Dia}, {oferta}.','{Dia} é dia de comer junto. {nome}: {oferta}.']},
  salao:{desc:['Já está aqui? Escaneia o QR da mesa e garante o seu selo.','Antes de pedir a conta: faz o check-in e começa o seu cartão.','Esse almoço pode valer um selo. Aponta a câmera para o display!'],
   eleg:['Registre sua visita pelo QR da mesa e comece seu cartão fidelidade.','Sua visita de hoje já pode contar. O QR está à sua mesa.','Um selo a cada visita: faça o check-in quando quiser.'],
   fam:['Quem veio junto? Cada um pode juntar os próprios selos pelo QR da mesa.','Enquanto o prato chega, façam o check-in no QR do display.','Voltem sempre: o selo de hoje já está esperando no QR.']},
- voltar:{desc:['Saudade? Seu cartão d{a} {nome} está esperando: {n} selos e {oferta}.','Falta pouco! Volta {dia} {per} e junta mais um selo para {oferta}.','Quem volta ganha. N{a} {nome}, {n} selos valem {oferta}.'],
-  eleg:['É um prazer receber você de novo. N{a} {nome}, {n} visitas valem {oferta}.','Sua próxima visita {ao} {nome} conta: {oferta} ao completar o cartão.','{Dia} {per}, volte {ao} {nome} e avance no cartão até {oferta}.'],
-  fam:['A família gostou? Voltem {dia}: cada visita soma até {oferta}.','N{a} {nome} a volta é recompensada: {n} selos e {oferta}.','Marquem a próxima: {dia} {per}, mais um selo rumo a {oferta}.']}
+ voltar:{desc:['Saudade? {nome} guardou seu cartão: {n} selos e {oferta}.','Falta pouco! Volta {dia} {per} e junta mais um selo para {oferta}.','Quem volta ganha. {nome}: {n} selos valem {oferta}.'],
+  eleg:['{nome} tem o prazer de receber você de novo: {n} visitas valem {oferta}.','Sua próxima visita conta: {oferta} ao completar o cartão. {nome} espera por você.','{nome} reserva um lugar para você {dia} {per}. Cada visita avança no cartão até {oferta}.'],
+  fam:['A família gostou? Voltem {dia}: cada visita soma até {oferta}.','{nome} recompensa quem volta: {n} selos e {oferta}.','Marquem a próxima: {dia} {per}, mais um selo rumo a {oferta}.']}
 };
 const COLORS={Vermelho:'#C92C30',Vinho:'#8E1D17',Roxo:'#6B4E86',Verde:'#23693F'};
 const TYPES={Bebida:['uma bebida','Ex.: suco de laranja'],Sobremesa:['uma sobremesa','Ex.: pudim'],Entrada:['uma entrada','Ex.: porção de pastel'],'Prato principal':['um prato principal','Ex.: prato do dia']};
@@ -56,5 +56,10 @@ const PATHS={store:'<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path
 const GAINS=[['store','var(--r)','Mais movimento no salão','Seu restaurante aparece para quem procura onde comer, sem investir em mídia'],['gift','var(--pu)','Cliente que volta','O cartão fidelidade transforma a visita avulsa em hábito'],['people','#A44F77','Sua carteira de clientes','Saiba quem vem, com que frequência, e fale com cada um pelo CRM'],['spark','var(--r)','Reputação','Avaliações depois da visita fortalecem sua nota no app']];
 const SALON=[['art','Arte de mesa com QR posicionada'],['displays','Displays do kit nas mesas e no balcão'],['sticker','Adesivo da equipe fixado'],['checkin','Equipe convida a fazer check-in']];
 const EXTRA=40;
+/* Dados do restaurante que podem entrar no post (padrão: só o endereço). */
+const INFO={end:'Endereço',hora:'Horário',desc:'Descrição'};
+const INFO_PADRAO={end:true,hora:false,desc:false};
+/* Dados do restaurante obrigatórios no Cadastro. */
+const REG_OBRIG={'reg.nome':'o nome do restaurante','reg.end':'o endereço','reg.bairro':'o bairro','reg.hora':'o horário de funcionamento','reg.desc':'uma descrição curta'};
 /* Campos guardados pelo modo de teste (Voltar / Apagar teste). */
 const KEEP=['cycles','camps','checks','accepted','skip','last','kit','slots','near','sel','reservouNoCiclo'];

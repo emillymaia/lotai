@@ -9,7 +9,7 @@ const sticker=(n,c='var(--r)',s=76)=>`<div class="st" style="width:${s}px;height
 const btn=(t,a,v='',cls='',extra='')=>`<button type="button" class="btn ${cls}" data-a="${a}" data-v="${v}" ${extra}>${t}</button>`;
 const chip=(t,a,v,on)=>`<button type="button" class="chip" aria-pressed="${on}" data-a="${a}" data-v="${v}">${t}</button>`;
 const infoBtn=(label,id,text)=>`<button type="button" class="i" data-info="${id}" aria-label="O que é: ${label}" aria-describedby="${id}">i</button><span class="info" id="${id}" role="tooltip">${text}</span>`;
-const CHECKED=['T','C','dname','dprice','dcost','name','price','cost'];
+const CHECKED=['T','C','dname','dprice','dcost','name','price','cost','tables',...Object.keys(REG_OBRIG)];
 const field=(label,bind,value,type='text',extra='',info='')=>{const checked=CHECKED.includes(bind),id='f-'+bind.replace('.','-');
  return `<div class="f"><span class="lbl"><label for="${id}">${label}</label>${info?infoBtn(label,'info-'+bind,info):''}</span><input id="${id}" type="${type}" data-b="${bind}" value="${esc(value)}" ${type==='number'?'min="0" step="0.5" inputmode="decimal"':''} ${checked?`aria-describedby="tip-${bind}"`:''} ${extra}>${checked?`<span class="tip" id="tip-${bind}" role="status" hidden></span>`:''}</div>`};
 const rewardForm=(req=false)=>{const r=reward();return `<div class="row" style="gap:8px">${Object.keys(TYPES).map(t=>chip(t,'type',t,S.type===t)).join('')}</div>

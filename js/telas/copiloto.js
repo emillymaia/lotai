@@ -1,6 +1,7 @@
 /* Lotaí · tela 5. Copiloto, aba Painel */
 function hero(){const x=contexto(),t=topSlots()[0],h=heroTexto(x),c=S.cycles;
- const acoes=h.prejuizo?btn('Ajustar o prato','go',S.profile==='novo'?'simular':'copiloto','w2'):reserveBtn(t,'w2')+btn('Criar campanha para esse horário','campSlot','0','ghost');
+ /* No prejuízo: perfil novo volta a Simular; o membro vê só o texto. */
+ const acoes=h.prejuizo?(S.profile==='novo'?btn('Ajustar o prato','go','simular','w2'):''):reserveBtn(t,'w2')+btn('Criar campanha para esse horário','campSlot','0','ghost');
  return `<div class="hero"><div class="col" style="flex:999 1 440px;gap:14px"><div class="row mid" style="gap:8px">${aiTag('Insight da IA de hoje')}<span class="small" style="color:#D8CFEA">${c.length?'Semana '+c.length*2:'Primeira semana'} no Comer Fora</span></div><h2>${esc(h.title)}</h2><p>${esc(h.why)}</p><div class="row mid" style="gap:10px">${acoes}</div></div>
  <div class="col hero-side" style="flex:1 1 250px"><b>${when(t)}</b>${slotMeters(t)}<span class="small" style="color:#D8CFEA">Cruzamento do seu delivery com o salão (dados fictícios)</span></div></div>`}
 

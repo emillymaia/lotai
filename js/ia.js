@@ -42,9 +42,11 @@ function caption(x){const s=x.slot,o=campOffer(x),map={dia:LONG[s.d],Dia:cap(LON
 /* Copiloto · destaque "Insight da IA de hoje" (vale a primeira condição verdadeira) */
 function heroTexto(x){const t=x.top[0],T=cap(t.texto),l=x.ultimo,pv=x.anterior;
  if(x.M1<=0)return{title:'Antes de divulgar, troque o prato do 2 por 1',why:`Hoje cada uso dá ${brl(x.M1)}. Trazer mais gente agora aumentaria o prejuízo.`,prejuizo:true};
+ if(x.publicou)return{title:`Campanha no ar para ${t.texto}`,why:`Na próxima atualização, veja quantos clientes novos vieram com ${oferta2x1(x)}.`};
+ if(x.reservou)return{title:'Horário aberto. Agora conte para as pessoas',why:`${T} já está disponível. Divulgue ${oferta2x1(x)} para esse horário.`};
  if(x.parado&&x.ciclos)return{title:`${x.tendencia==='caiu'?`Clientes novos caíram de ${pv.nw} para ${l.nw}.`:'O movimento parou de crescer.'} ${T} é a chance de recuperar`,why:`Foram ${x.parado*2} semanas sem campanha. Comece por um passo só: abrir esse horário para reserva leva um minuto.`};
  if(x.tendencia==='subiu')return{title:`Deu certo: de ${pv.nw} para ${l.nw} clientes novos. Agora ataque ${t.texto}`,why:'Você divulgou no último ciclo. Mantenha o ritmo e leve a próxima campanha para o horário mais livre.'};
- return{title:`${T} é sua melhor chance de lotar`,why:`O delivery fica em ${t.data.delivery}% do pico, então a cozinha tem folga, e há procura ${demandWord(t.data.demand)} por perto.`}}
+ return{title:`${T} é sua melhor chance de lotar`,why:`O delivery fica em ${t.data.delivery}% do pico, então a cozinha tem folga, e há procura ${demandWord(t.data.demand)} por perto. Leve ${oferta2x1(x)} para esse horário.`}}
 
 /* Copiloto · "O que a IA percebeu" (até 4). Cada item: [ícone, título, texto, fonte, ação?] */
 function insights(x){const l=x.ultimo,pv=x.anterior,tp=x.top,list=[],near=x.perto;
